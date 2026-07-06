@@ -1,0 +1,394 @@
+/* ══════════════════════════════════════
+   METRO.CSS — Fenêtre de Métro Londres
+══════════════════════════════════════ */
+
+#metro {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #0a0a0f;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 0;
+}
+
+/* Fond tunnel */
+#metro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0f 70%);
+  pointer-events: none;
+}
+
+/* ── Header ── */
+#metro .section-header h2 { color: #fff; }
+#metro .section-header p  { color: #666; }
+#metro .section-label { color: var(--red); }
+#metro .section-label::before,
+#metro .section-label::after { background: var(--red); }
+
+/* ══ CADRE FENÊTRE ══ */
+.metro-window-wrap {
+  position: relative;
+  width: min(700px, 90vw);
+  margin: 2rem auto 0;
+  z-index: 2;
+}
+
+/* Cadre extérieur du wagon */
+.metro-frame {
+  position: relative;
+  background: #1a1218;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow:
+    0 0 0 3px #2a2228,
+    0 0 0 6px #1a1218,
+    0 0 0 8px #333,
+    0 30px 80px rgba(0,0,0,.8);
+}
+
+/* Rivets décoratifs */
+.metro-frame::before,
+.metro-frame::after {
+  content: '';
+  position: absolute;
+  width: 8px; height: 8px;
+  background: #444;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.5);
+}
+.metro-frame::before { top: 8px; left: 8px; }
+.metro-frame::after  { top: 8px; right: 8px; }
+
+/* Barre rouge London Underground */
+.metro-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  background: var(--red);
+  border-radius: 6px;
+}
+.metro-line-name {
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.metro-underground-logo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.metro-circle {
+  width: 18px; height: 18px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  position: relative;
+}
+.metro-circle::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: -4px; right: -4px;
+  height: 3px;
+  background: var(--red);
+  transform: translateY(-50%);
+}
+.metro-u-text {
+  font-size: .55rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: .05em;
+}
+
+/* ══ FENÊTRE PRINCIPALE ══ */
+.metro-window {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+  border: 3px solid #222;
+}
+
+/* Reflet vitre */
+.metro-glass {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.06) 0%,
+    transparent 40%,
+    rgba(255,255,255,.02) 60%,
+    transparent 100%
+  );
+  z-index: 10;
+  pointer-events: none;
+  border-radius: 8px;
+}
+
+/* Rayures de condensation */
+.metro-glass::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 20%;
+  width: 2px; height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,.08), transparent);
+}
+
+/* ══ SCÈNE TUNNEL ══ */
+.metro-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Tunnel qui défile */
+.metro-tunnel {
+  position: absolute;
+  inset: 0;
+  background: #0d0d0d;
+}
+
+/* Câbles électriques qui défilent */
+.metro-cable {
+  position: absolute;
+  top: 30%;
+  left: -100%;
+  width: 200%;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    #333 0px, #333 40px,
+    transparent 40px, transparent 60px
+  );
+  animation: cableScroll 1s linear infinite;
+}
+.metro-cable:nth-child(2) {
+  top: 35%;
+  animation-delay: -.3s;
+  opacity: .5;
+}
+.metro-cable:nth-child(3) {
+  top: 65%;
+  animation-delay: -.6s;
+  opacity: .3;
+}
+
+@keyframes cableScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-60px); }
+}
+
+/* Murs du tunnel */
+.metro-wall {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 60px;
+  background: repeating-linear-gradient(
+    180deg,
+    #1a1a1a 0px, #1a1a1a 28px,
+    #222 28px, #222 30px
+  );
+  animation: wallScroll .4s linear infinite;
+}
+.metro-wall-left  { left: 0; }
+.metro-wall-right { right: 0; transform: scaleX(-1); }
+
+@keyframes wallScroll {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 30px; }
+}
+
+/* Lumières tunnel */
+.metro-light {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, transparent, rgba(255,200,50,.4), transparent);
+  animation: lightPass 3s linear infinite;
+}
+
+@keyframes lightPass {
+  0%   { left: 110%; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { left: -10%; opacity: 0; }
+}
+
+/* ══ IMAGE STATION ══ */
+.metro-station-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+.metro-station-img.visible { opacity: 1; }
+
+/* Effet vitesse — flou sur les bords */
+.metro-speed-blur {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,.6) 0%,
+    transparent 20%,
+    transparent 80%,
+    rgba(0,0,0,.6) 100%
+  );
+  z-index: 3;
+}
+
+/* ══ PANNEAU STATIONS ══ */
+.metro-bottom-bar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #111;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.metro-stations-track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  animation: stationsScroll 20s linear infinite;
+  white-space: nowrap;
+}
+
+@keyframes stationsScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.metro-station-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  cursor: pointer;
+  transition: opacity .3s;
+}
+.metro-station-item.current { opacity: 1; }
+.metro-station-item:not(.current) { opacity: .4; }
+
+.metro-station-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+  background: transparent;
+  flex-shrink: 0;
+  transition: background .3s;
+}
+.metro-station-item.current .metro-station-dot {
+  background: var(--red);
+  box-shadow: 0 0 8px rgba(207,20,43,.5);
+}
+
+.metro-station-name {
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+/* Ligne de connexion entre stations */
+.metro-station-line {
+  width: 24px; height: 2px;
+  background: #333;
+  flex-shrink: 0;
+}
+
+/* ══ INFOS STATION ══ */
+.metro-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #0d0d0d;
+  border-radius: 6px;
+}
+.metro-next {
+  font-size: .6rem;
+  color: #666;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.metro-next span {
+  color: #C8A84B;
+  font-weight: 700;
+}
+.metro-speed {
+  font-size: .6rem;
+  color: #444;
+  letter-spacing: .08em;
+}
+
+/* ══ BOUTON ARRÊT ══ */
+.metro-stop-btn {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 1.5rem auto 0;
+  padding: .7rem 1.8rem;
+  background: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .25s, transform .25s;
+  box-shadow: 0 4px 20px rgba(207,20,43,.3);
+}
+.metro-stop-btn:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+}
+
+/* ══ CONTRÔLES ══ */
+.metro-controls {
+  display: flex;
+  gap: .8rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+.metro-ctrl {
+  width: 36px; height: 36px;
+  border: 1px solid #333;
+  border-radius: 50%;
+  background: #111;
+  color: #888;
+  font-size: .8rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.metro-ctrl:hover {
+  border-color: var(--red);
+  color: #fff;
+  background: rgba(207,20,43,.2);
+}
+.metro-ctrl.active {
+  border-color: var(--red);
+  color: var(--red);
+}

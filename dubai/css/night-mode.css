@@ -1,0 +1,365 @@
+/* ══════════════════════════════════════
+   NIGHT-MODE.CSS — Mode Nuit Dubaï
+══════════════════════════════════════ */
+
+/* ── Bouton toggle ── */
+#night-toggle {
+  position: fixed;
+  top: 1.5rem;
+  right: 8rem;
+  z-index: 490;
+  width: 52px;
+  height: 28px;
+  background: #ddd;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  transition: background .4s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  display: flex;
+  align-items: center;
+  padding: 3px;
+}
+
+#night-toggle::before {
+  content: '☀️';
+  position: absolute;
+  right: 6px;
+  font-size: .7rem;
+  transition: opacity .3s;
+}
+#night-toggle::after {
+  content: '🌙';
+  position: absolute;
+  left: 6px;
+  font-size: .7rem;
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+body.night-mode #night-toggle { background: #1a1a3a; }
+body.night-mode #night-toggle::before { opacity: 0; }
+body.night-mode #night-toggle::after  { opacity: 1; }
+
+.night-toggle-knob {
+  width: 22px; height: 22px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+  z-index: 1;
+}
+body.night-mode .night-toggle-knob {
+  transform: translateX(24px);
+  background: #C8A84B;
+}
+
+/* ══ VARIABLES NUIT ══ */
+body.night-mode {
+  --white:    #0d1117;
+  --offwhite: #111827;
+  --light:    #1a2235;
+  --dark:     #e8e8e8;
+  --grey:     #9ca3af;
+}
+
+/* ── Transitions globales ── */
+body.night-mode *,
+body.night-mode *::before,
+body.night-mode *::after {
+  transition:
+    background-color .5s ease,
+    border-color .5s ease,
+    color .5s ease,
+    box-shadow .5s ease !important;
+}
+
+/* ── Body ── */
+body.night-mode { background: #0d1117; color: #e8e8e8; }
+
+/* ── Navbar ── */
+body.night-mode .hero-nav {
+  background: rgba(13,17,23,.9);
+  border-bottom-color: rgba(200,168,75,.1);
+}
+
+/* ── Hero ── */
+body.night-mode .hero-bg {
+  filter: brightness(.35) saturate(.8) !important;
+  animation: none !important;
+}
+body.night-mode .hero-overlay {
+  background:
+    linear-gradient(to right,
+      rgba(13,17,23,.95) 0%,
+      rgba(13,17,23,.7)  45%,
+      rgba(13,17,23,.2)  100%),
+    linear-gradient(to bottom,
+      rgba(13,17,23,.7) 0%,
+      transparent        40%,
+      rgba(13,17,23,.9) 100%) !important;
+}
+body.night-mode .hero-title { color: #fff; }
+body.night-mode .hero-pretitle .text { color: #C8A84B; }
+body.night-mode .hero-pretitle .line { background: #C8A84B; }
+body.night-mode .hero-subtitle {
+  color: rgba(255,255,255,.7);
+  border-left-color: #C8A84B;
+}
+body.night-mode .badge {
+  border-color: rgba(200,168,75,.4);
+  color: #C8A84B;
+  background: rgba(200,168,75,.06);
+}
+body.night-mode .hero-fog { background: linear-gradient(to top, #0d1117, transparent) !important; }
+
+/* ── Lumières de nuit sur le hero ── */
+body.night-mode .hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 60%, rgba(255,200,50,.08) 0%, transparent 40%),
+    radial-gradient(ellipse at 70% 40%, rgba(200,168,75,.06) 0%, transparent 35%);
+}
+
+/* ── Big Ben nuit ── */
+body.night-mode .bb-clock {
+  background: linear-gradient(135deg, #2a2a1a, #1a1a0d) !important;
+  border-color: #C8A84B !important;
+  box-shadow: 0 0 20px rgba(200,168,75,.3), 3px 3px 0 #111 !important;
+}
+body.night-mode .bb-clock::after {
+  border-color: #C8A84B !important;
+  box-shadow: 0 0 10px rgba(200,168,75,.4);
+}
+body.night-mode .bb-tower {
+  background: linear-gradient(180deg, #1a1a0d, #111108) !important;
+  box-shadow: 4px 0 0 #0a0a05, 0 0 30px rgba(200,168,75,.1) !important;
+}
+body.night-mode .bb-base {
+  background: #111108 !important;
+}
+body.night-mode .bb-spire { background: #C8A84B !important; }
+
+/* ── Cabine téléphonique ── */
+body.night-mode .pb-win {
+  background: rgba(255,220,50,.4) !important;
+  box-shadow: 0 0 12px rgba(255,220,50,.3), inset 0 0 8px rgba(255,220,50,.2) !important;
+}
+
+/* ── Sections blanches → sombres ── */
+body.night-mode #quartiers,
+body.night-mode #programme,
+body.night-mode #temoignages,
+body.night-mode #pratique,
+body.night-mode #cta {
+  background: #111827 !important;
+}
+
+body.night-mode #quartiers::before,
+body.night-mode #cta::before {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(200,168,75,.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(200,168,75,.04) 0%, transparent 50%) !important;
+}
+
+/* ── Headers ── */
+body.night-mode .section-header h2 { color: #fff !important; }
+body.night-mode .section-header p  { color: #6b7280 !important; }
+
+/* ── Cartes cours ── */
+body.night-mode .cours-card {
+  background: #1a2235 !important;
+  border-color: #2a3550 !important;
+}
+body.night-mode .cours-card h3 { color: #fff !important; }
+body.night-mode .cours-card p  { color: #9ca3af !important; }
+body.night-mode .cours-card:hover {
+  border-color: rgba(200,168,75,.3) !important;
+  box-shadow: 0 12px 40px rgba(0,0,0,.4) !important;
+}
+
+/* ── Certif badges ── */
+body.night-mode .certif-badge {
+  background: #1a2235 !important;
+  border-color: #2a3550 !important;
+}
+body.night-mode .certif-badge:hover { border-color: var(--blue) !important; }
+body.night-mode .certif-name { color: #C8A84B !important; }
+body.night-mode .certif-desc { color: #6b7280 !important; }
+
+/* ── Timeline ── */
+body.night-mode .timeline-card {
+  background: #1a2235 !important;
+  border-color: #2a3550 !important;
+}
+body.night-mode .timeline-card h4 { color: #fff !important; }
+body.night-mode .timeline-card p  { color: #9ca3af !important; }
+body.night-mode .timeline-time { color: #C8A84B !important; }
+body.night-mode .timeline::before {
+  background: linear-gradient(to bottom, #C8A84B, var(--red)) !important;
+}
+
+/* ── Hébergement ── */
+body.night-mode .heb-card {
+  background: #1a2235 !important;
+  border-color: #2a3550 !important;
+}
+body.night-mode .heb-card h3 { color: #fff !important; }
+body.night-mode .heb-features li { color: #9ca3af !important; border-bottom-color: #2a3550 !important; }
+body.night-mode .heb-features li::before { color: #C8A84B !important; }
+
+/* ── Onglets programme ── */
+body.night-mode .prog-tabs { border-bottom-color: #2a3550 !important; }
+body.night-mode .prog-tab { color: #6b7280 !important; }
+body.night-mode .prog-tab:hover { color: #C8A84B !important; }
+body.night-mode .prog-tab.active { color: var(--red) !important; }
+
+/* ── Météo banner ── */
+body.night-mode .meteo-banner {
+  background: linear-gradient(135deg, #1a2235, #0d1117) !important;
+}
+
+/* ── Stats pratique ── */
+body.night-mode .pratique-stat {
+  background: #1a2235 !important;
+  border-color: #2a3550 !important;
+}
+body.night-mode .pratique-stat-num { color: #C8A84B !important; }
+body.night-mode .pratique-stat-label { color: #6b7280 !important; }
+
+/* ── FAQ ── */
+body.night-mode .faq-item { border-bottom-color: #2a3550 !important; }
+body.night-mode .faq-question { color: #e8e8e8 !important; }
+body.night-mode .faq-answer p {
+  color: #9ca3af !important;
+  border-left-color: #C8A84B !important;
+}
+
+/* ── Formulaire CTA ── */
+body.night-mode .form-input,
+body.night-mode .form-select {
+  background: #1a2235 !important;
+  border-color: #2a3550 !important;
+  color: #e8e8e8 !important;
+}
+body.night-mode .form-input:focus,
+body.night-mode .form-select:focus {
+  border-color: #C8A84B !important;
+  box-shadow: 0 0 0 3px rgba(200,168,75,.15) !important;
+}
+body.night-mode .form-panel-title { color: #fff !important; }
+body.night-mode .form-panel-sub   { color: #6b7280 !important; }
+body.night-mode .form-label       { color: #9ca3af !important; }
+body.night-mode .form-step-dot {
+  background: #1a2235 !important;
+  border-color: #2a3550 !important;
+  color: #6b7280 !important;
+}
+body.night-mode .form-step-line { background: #2a3550 !important; }
+body.night-mode .form-btn-back {
+  border-color: #2a3550 !important;
+  color: #6b7280 !important;
+}
+body.night-mode .duration-opt {
+  background: #1a2235 !important;
+  border-color: #2a3550 !important;
+}
+body.night-mode .duration-opt.selected {
+  border-color: #C8A84B !important;
+  background: rgba(200,168,75,.08) !important;
+}
+body.night-mode .dur-weeks { color: #C8A84B !important; }
+body.night-mode .dur-label { color: #6b7280 !important; }
+
+/* ── Passeport ── */
+body.night-mode .passport-cover {
+  background: linear-gradient(135deg, #0a1628, #050d1a) !important;
+  box-shadow: -8px 0 0 #040b14, 0 20px 60px rgba(0,0,0,.6), inset 0 1px 0 rgba(200,168,75,.1) !important;
+}
+body.night-mode .passport-cover-title { color: #C8A84B !important; }
+
+/* ── Dots navigation ── */
+body.night-mode .global-dot { background: rgba(200,168,75,.2) !important; }
+body.night-mode .global-dot.active { background: #C8A84B !important; }
+
+/* ── Bouton son ── */
+body.night-mode #sound-toggle {
+  background: rgba(26,34,53,.9) !important;
+  border-color: rgba(200,168,75,.2) !important;
+}
+body.night-mode .sound-icon,
+body.night-mode .sound-label { color: #C8A84B !important; }
+
+/* ── Clock widget nuit ── */
+body.night-mode .clock-time { color: #C8A84B !important; }
+body.night-mode .clock-city { color: rgba(200,168,75,.5) !important; }
+
+/* ── CTA footer ── */
+body.night-mode .cta-footer { border-top-color: #2a3550 !important; }
+body.night-mode .cta-footer-logo { color: #fff !important; }
+body.night-mode .cta-footer-links a { color: #6b7280 !important; }
+body.night-mode .cta-footer-copy { color: #374151 !important; }
+
+/* ── Scroll indicator ── */
+body.night-mode .mouse { border-color: #C8A84B !important; }
+body.night-mode .scroll-indicator span { color: #C8A84B !important; }
+
+/* ── UK Badge ── */
+body.night-mode .uk-badge span { color: #C8A84B !important; }
+
+/* ── Étoiles nuit — apparaissent sur le hero ── */
+.night-stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+body.night-mode .night-stars { opacity: 1; }
+
+.night-star {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  animation: starTwinkle ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%,100% { opacity: .3; transform: scale(1); }
+  50%      { opacity: 1;  transform: scale(1.5); }
+}
+
+/* ── Lumières de la ville nuit ── */
+.city-lights {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 40%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s ease;
+  z-index: 2;
+}
+body.night-mode .city-lights { opacity: 1; }
+
+/* ── Temoignages nuit ── */
+body.night-mode .temo-btn {
+  border-color: rgba(200,168,75,.3) !important;
+  color: #C8A84B !important;
+}
+body.night-mode .temo-btn:hover {
+  background: #C8A84B !important;
+  color: #0d1117 !important;
+}
+body.night-mode .temo-dot { background: #2a3550 !important; }
+body.night-mode .temo-dot.active { background: #C8A84B !important; }
+body.night-mode .stat-num { color: #C8A84B !important; }
+body.night-mode .stat-label { color: #6b7280 !important; }
+
+/* ── Transition douce entrée/sortie mode nuit ── */
+body {
+  transition: background-color .5s ease, color .5s ease !important;
+}

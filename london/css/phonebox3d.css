@@ -1,0 +1,263 @@
+/* ══════════════════════════════════════
+   PHONEBOX3D.CSS — Vraie K2 Londres SVG
+══════════════════════════════════════ */
+
+#phonebox3d-wrapper {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 480;
+  cursor: pointer;
+  perspective: 600px;
+}
+
+/* Hint tooltip */
+.phonebox3d-hint {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(220,10,30,.2);
+  border-radius: 8px;
+  padding: .5rem 1rem;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #DC0A1E;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .3s, transform .3s;
+  pointer-events: none;
+  box-shadow: 0 4px 16px rgba(0,0,0,.1);
+}
+.phonebox3d-hint::after {
+  content: '';
+  position: absolute;
+  top: 100%; right: 16px;
+  border: 5px solid transparent;
+  border-top-color: rgba(255,255,255,.96);
+}
+#phonebox3d-wrapper:hover .phonebox3d-hint { opacity: 1; transform: translateY(0); }
+
+/* ── Scène 3D ── */
+.pb3d-scene {
+  width: 80px;
+  height: 180px;
+  transform-style: preserve-3d;
+  transform: rotateY(-18deg) rotateX(3deg);
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,.4));
+}
+
+#phonebox3d-wrapper:hover .pb3d-scene {
+  transform: rotateY(-30deg) rotateX(5deg) scale(1.06);
+}
+
+/* SVG cabine */
+.pb3d-svg {
+  width: 80px;
+  height: 180px;
+  overflow: visible;
+}
+
+/* Lueur nocturne */
+body.night-mode #phonebox3d-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(ellipse at center, rgba(220,10,30,.2), transparent 70%);
+  border-radius: 50%;
+  animation: nightGlowPulse 2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes nightGlowPulse {
+  0%,100% { opacity: .5; transform: scale(1); }
+  50%      { opacity: 1;  transform: scale(1.15); }
+}
+
+/* Lumière intérieure cabine nuit */
+body.night-mode .pb3d-interior {
+  animation: interiorNight 2.5s ease-in-out infinite;
+}
+@keyframes interiorNight {
+  0%,100% { opacity: .3; }
+  50%      { opacity: .7; }
+}
+
+/* ══ MODAL D'APPEL ══ */
+#phonebox3d-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,.75);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+#phonebox3d-modal.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.phone-modal-inner {
+  background: linear-gradient(160deg, #1a0002, #2d0005);
+  border: 2px solid #DC0A1E;
+  border-radius: 20px;
+  padding: 2.5rem 2rem 2rem;
+  width: min(400px, 90vw);
+  text-align: center;
+  position: relative;
+  box-shadow:
+    0 0 0 1px rgba(220,10,30,.2),
+    0 40px 100px rgba(0,0,0,.7),
+    inset 0 1px 0 rgba(255,255,255,.05);
+  transform: scale(.88) translateY(24px);
+  transition: transform .5s cubic-bezier(.34,1.56,.64,1);
+}
+#phonebox3d-modal.active .phone-modal-inner {
+  transform: scale(1) translateY(0);
+}
+
+/* Coins décoratifs */
+.phone-modal-inner::before {
+  content: '';
+  position: absolute;
+  top: 10px; left: 10px; right: 10px; bottom: 10px;
+  border: 1px solid rgba(220,10,30,.15);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+/* Mini cabine SVG dans le modal */
+.phone-modal-cabin-svg {
+  width: 50px;
+  height: 110px;
+  margin: 0 auto .8rem;
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(220,10,30,.4));
+  animation: cabinModalBounce 2s ease-in-out infinite;
+}
+@keyframes cabinModalBounce {
+  0%,100% { transform: translateY(0) rotate(-1deg); }
+  50%      { transform: translateY(-6px) rotate(1deg); }
+}
+
+.phone-modal-title {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: .2rem;
+}
+.phone-modal-sub {
+  font-size: .65rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: #DC0A1E;
+  margin-bottom: 1.5rem;
+}
+
+/* Ondes signal */
+.phone-signal {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+  margin-bottom: 1.5rem;
+}
+.phone-signal-bar {
+  width: 5px;
+  background: #DC0A1E;
+  border-radius: 2px;
+  animation: signalPulse .7s ease-in-out infinite;
+}
+.phone-signal-bar:nth-child(1) { height: 5px;  animation-delay: 0s; }
+.phone-signal-bar:nth-child(2) { height: 10px; animation-delay: .1s; }
+.phone-signal-bar:nth-child(3) { height: 16px; animation-delay: .2s; }
+.phone-signal-bar:nth-child(4) { height: 20px; animation-delay: .3s; }
+.phone-signal-bar:nth-child(5) { height: 16px; animation-delay: .4s; }
+.phone-signal-bar:nth-child(6) { height: 10px; animation-delay: .5s; }
+.phone-signal-bar:nth-child(7) { height: 5px;  animation-delay: .6s; }
+@keyframes signalPulse {
+  0%,100% { opacity: .3; transform: scaleY(.6); }
+  50%      { opacity: 1;  transform: scaleY(1); }
+}
+
+/* Infos contact */
+.phone-modal-info {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(220,10,30,.2);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.5rem;
+}
+.phone-modal-number {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #C8A84B;
+  letter-spacing: .06em;
+  margin-bottom: .2rem;
+}
+.phone-modal-label {
+  font-size: .6rem;
+  color: rgba(255,255,255,.35);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+/* Boutons */
+.phone-modal-btns {
+  display: flex;
+  gap: .8rem;
+}
+.phone-btn-call {
+  flex: 1;
+  padding: .85rem;
+  background: #25D366;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  transition: background .2s, transform .2s;
+  box-shadow: 0 4px 16px rgba(37,211,102,.3);
+  text-decoration: none;
+}
+.phone-btn-call:hover { background: #1da851; transform: translateY(-2px); }
+
+.phone-btn-close {
+  padding: .85rem 1.1rem;
+  background: rgba(255,255,255,.05);
+  color: rgba(255,255,255,.4);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 10px;
+  font-size: .82rem;
+  cursor: pointer;
+  transition: all .2s;
+}
+.phone-btn-close:hover {
+  background: rgba(220,10,30,.2);
+  color: #fff;
+  border-color: rgba(220,10,30,.4);
+}
+
+.phone-modal-footer {
+  margin-top: 1rem;
+  font-size: .58rem;
+  color: rgba(255,255,255,.2);
+  letter-spacing: .08em;
+}

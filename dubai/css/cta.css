@@ -1,0 +1,544 @@
+/* ══════════════════════════════════════
+   CTA.CSS — Section Passeport + Formulaire
+══════════════════════════════════════ */
+
+#cta {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--offwhite);
+  overflow: hidden;
+  padding: 6rem 0 4rem;
+  border-top: 4px solid var(--red);
+}
+
+#cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(12,74,69,.04) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(201,162,39,.03) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ══ BUS LONDONIEN ══ */
+.bus-london {
+  position: absolute;
+  bottom: 2rem;
+  left: -180px;
+  animation: busDrive 18s linear infinite;
+  z-index: 0;
+  opacity: .12;
+}
+
+@keyframes busDrive {
+  0%   { left: -180px; }
+  100% { left: 110%; }
+}
+
+.bus-body {
+  width: 160px; height: 70px;
+  background: var(--red);
+  border-radius: 8px 8px 0 0;
+  position: relative;
+}
+.bus-windows {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+}
+.bus-win {
+  width: 22px; height: 22px;
+  background: rgba(255,255,255,.6);
+  border-radius: 3px;
+}
+.bus-bottom {
+  width: 160px; height: 18px;
+  background: #8B0000;
+  border-radius: 0 0 4px 4px;
+}
+.bus-wheels {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 18px;
+  margin-top: -4px;
+}
+.bus-wheel {
+  width: 28px; height: 28px;
+  background: #222;
+  border-radius: 50%;
+  border: 4px solid #444;
+}
+
+/* ══ PASSEPORT MAROCAIN ══ */
+.passport-scene {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2rem auto 3rem;
+  perspective: 1000px;
+  height: 200px;
+  position: relative;
+  z-index: 2;
+}
+
+.passport-book {
+  position: relative;
+  width: 160px;
+  height: 220px;
+  transform-style: preserve-3d;
+  transform: rotateY(-25deg) rotateX(5deg);
+  animation: passportFloat 4s ease-in-out infinite;
+  cursor: pointer;
+  transition: transform .4s ease;
+}
+
+.passport-book:hover {
+  transform: rotateY(-45deg) rotateX(8deg) scale(1.05);
+}
+
+@keyframes passportFloat {
+  0%,100% { transform: rotateY(-25deg) rotateX(5deg) translateY(0); }
+  50%      { transform: rotateY(-25deg) rotateX(5deg) translateY(-8px); }
+}
+
+/* Tranche du passeport */
+.passport-spine {
+  position: absolute;
+  left: -14px; top: 0;
+  width: 14px; height: 220px;
+  background: linear-gradient(180deg,
+    #1B5E20 0%,
+    #2E7D32 20%,
+    #1B5E20 50%,
+    #2E7D32 80%,
+    #1B5E20 100%
+  );
+  transform-origin: right center;
+  transform: rotateY(-90deg) translateX(-7px);
+  border-radius: 3px 0 0 3px;
+  box-shadow: inset -2px 0 4px rgba(0,0,0,.3);
+}
+
+/* Couverture principale */
+.passport-cover {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg,
+    #1B5E20 0%,
+    #2E7D32 25%,
+    #388E3C 50%,
+    #2E7D32 75%,
+    #1B5E20 100%
+  );
+  border-radius: 4px 8px 8px 4px;
+  box-shadow:
+    8px 0 0 #1a5c1a,
+    0 20px 60px rgba(0,0,0,.4),
+    inset 0 1px 0 rgba(255,255,255,.1),
+    inset -1px 0 0 rgba(0,0,0,.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  padding: 1.2rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Texture subtile sur le passeport */
+.passport-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 8px,
+    rgba(255,255,255,.02) 8px,
+    rgba(255,255,255,.02) 10px
+  );
+}
+
+/* Motif géométrique marocain */
+.passport-cover::after {
+  content: '';
+  position: absolute;
+  top: 8px; left: 8px; right: 8px; bottom: 8px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 3px;
+}
+
+/* Emblème royal */
+.passport-cover-logo {
+  font-size: 2.2rem;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.4));
+  position: relative;
+  z-index: 1;
+}
+
+/* Étoile marocaine */
+.passport-star {
+  position: relative;
+  z-index: 1;
+}
+.passport-star svg {
+  width: 36px; height: 36px;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.4));
+}
+
+.passport-cover-country {
+  font-size: .55rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.9);
+  text-align: center;
+  line-height: 1.4;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 3px rgba(0,0,0,.4);
+}
+
+.passport-cover-title {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #C8A84B;
+  letter-spacing: .1em;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 8px rgba(0,0,0,.4);
+}
+
+.passport-cover-sub {
+  font-size: .5rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.6);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* Ligne décorative or */
+.passport-line {
+  width: 80px; height: 1px;
+  background: linear-gradient(to right, transparent, #C8A84B, transparent);
+  position: relative;
+  z-index: 1;
+}
+
+/* Dos du passeport */
+.passport-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #1B5E20, #145214);
+  border-radius: 8px 4px 4px 8px;
+  transform: translateZ(-4px);
+  box-shadow: -4px 0 8px rgba(0,0,0,.3);
+}
+
+/* Tranche pages intérieures */
+.passport-pages {
+  position: absolute;
+  right: -6px; top: 4px;
+  width: 6px; height: 212px;
+  background: repeating-linear-gradient(
+    180deg,
+    #f5f5f0 0px, #f5f5f0 2px,
+    #e0e0d8 2px, #e0e0d8 3px
+  );
+  border-radius: 0 2px 2px 0;
+  box-shadow: 2px 0 4px rgba(0,0,0,.2);
+}
+
+/* ══ FORMULAIRE ══ */
+.cta-form-section {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Progress bar */
+.form-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 2rem;
+}
+
+.form-step-dot {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--lightgrey);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--grey);
+  transition: all .4s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.form-step-dot.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(201,162,39,.3);
+}
+.form-step-dot.done {
+  background: #10B981;
+  border-color: #10B981;
+  color: #fff;
+}
+
+.form-step-line {
+  flex: 1;
+  height: 2px;
+  background: var(--lightgrey);
+  max-width: 80px;
+  transition: background .4s ease;
+}
+.form-step-line.done { background: #10B981; }
+
+/* Panels */
+.form-panel {
+  display: none;
+  animation: panelIn .4s ease;
+}
+.form-panel.active { display: block; }
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.form-panel-title {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: .3rem;
+}
+.form-panel-sub {
+  font-size: .8rem;
+  color: var(--grey);
+  margin-bottom: 1.5rem;
+}
+
+/* Inputs */
+.form-group {
+  margin-bottom: 1.2rem;
+}
+.form-label {
+  display: block;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: .4rem;
+}
+.form-input,
+.form-select {
+  width: 100%;
+  padding: .85rem 1rem;
+  border: 1.5px solid var(--lightgrey);
+  border-radius: 6px;
+  font-size: .9rem;
+  font-family: var(--font-body);
+  color: var(--dark);
+  background: #fff;
+  transition: border-color .25s, box-shadow .25s;
+  appearance: none;
+}
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(12,74,69,.08);
+}
+
+/* Durée */
+.duration-options {
+  display: flex;
+  gap: .6rem;
+}
+.duration-opt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: .7rem .4rem;
+  border: 1.5px solid var(--lightgrey);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all .25s;
+  background: #fff;
+}
+.duration-opt:hover { border-color: var(--blue); }
+.duration-opt.selected {
+  border-color: var(--red);
+  background: rgba(201,162,39,.04);
+}
+.dur-weeks {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--dark);
+}
+.dur-label {
+  font-size: .6rem;
+  color: var(--grey);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.duration-opt.selected .dur-weeks { color: var(--red); }
+
+/* Boutons */
+.form-actions {
+  display: flex;
+  gap: .8rem;
+  margin-top: 1.5rem;
+}
+.form-btn-next {
+  flex: 1;
+  padding: .9rem;
+  background: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  cursor: pointer;
+  transition: background .25s, transform .2s;
+  box-shadow: 0 4px 16px rgba(201,162,39,.25);
+}
+.form-btn-next:hover {
+  background: var(--red-dark);
+  transform: translateY(-1px);
+}
+.form-btn-back {
+  padding: .9rem 1.2rem;
+  background: transparent;
+  color: var(--grey);
+  border: 1.5px solid var(--lightgrey);
+  border-radius: 6px;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: all .25s;
+}
+.form-btn-back:hover {
+  border-color: var(--grey);
+  color: var(--dark);
+}
+
+/* Succès */
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 2rem 1rem;
+  animation: panelIn .5s ease;
+}
+.form-success.active { display: block; }
+
+.success-stamp {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #10B981, #059669);
+  margin: 0 auto 1.2rem;
+  box-shadow: 0 8px 24px rgba(16,185,129,.3);
+}
+.success-stamp-icon { font-size: 1.8rem; }
+.success-stamp-text {
+  font-size: .45rem;
+  font-weight: 900;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: #fff;
+  margin-top: .1rem;
+}
+
+.success-title {
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: .6rem;
+}
+.success-desc {
+  font-size: .85rem;
+  color: var(--grey);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+.success-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .9rem 2rem;
+  background: #25D366;
+  color: #fff;
+  border-radius: 6px;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-decoration: none;
+  transition: background .25s, transform .2s;
+  box-shadow: 0 4px 16px rgba(37,211,102,.3);
+}
+.success-whatsapp:hover {
+  background: #1ea855;
+  transform: translateY(-2px);
+}
+.success-whatsapp-icon { font-size: 1.1rem; }
+
+/* ══ FOOTER ══ */
+.cta-footer {
+  margin-top: 4rem;
+  padding: 2rem 2rem 0;
+  border-top: 1px solid var(--lightgrey);
+  text-align: center;
+}
+.cta-footer-logo {
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: .8rem;
+}
+.cta-footer-logo span { color: var(--red); }
+.cta-footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: .8rem;
+}
+.cta-footer-links a {
+  font-size: .75rem;
+  color: var(--grey);
+  letter-spacing: .06em;
+  transition: color .2s;
+}
+.cta-footer-links a:hover { color: var(--red); }
+.cta-footer-copy {
+  font-size: .65rem;
+  color: var(--lightgrey);
+  letter-spacing: .06em;
+  padding-bottom: 1.5rem;
+}

@@ -1,0 +1,76 @@
+/* ══════════════════════════════════════
+   CURSOR.CSS — Curseur dynamique
+══════════════════════════════════════ */
+
+.custom-cursor {
+  width: 10px; height: 10px;
+  background: var(--red);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 99998;
+  transition: background .3s ease, box-shadow .3s ease, opacity .2s ease;
+  mix-blend-mode: normal;
+}
+
+#cursor-ring {
+  width: 40px; height: 40px;
+  border: 1.5px solid var(--red);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 99997;
+  transition: border-color .3s ease, opacity .2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Icône dans l'anneau */
+#cursor-ring::before {
+  content: attr(data-icon);
+  font-size: .85rem;
+  opacity: 0;
+  transform: scale(.5);
+  transition: opacity .25s ease, transform .25s ease;
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(.5);
+}
+
+#cursor-ring.hover::before {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Label sous le curseur */
+#cursor-ring::after {
+  content: attr(data-label);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--dark);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .25s ease;
+  font-family: var(--font-body);
+  background: rgba(255,255,255,.9);
+  padding: .15rem .5rem;
+  border-radius: 10px;
+  backdrop-filter: blur(4px);
+}
+
+#cursor-ring.hover::after { opacity: 1; }
+
+/* Expand */
+.custom-cursor.expand {
+  transform: scale(2.5);
+  opacity: .6;
+}

@@ -1,0 +1,374 @@
+/* ══════════════════════════════════════
+   HERO.CSS — Section 01 Atterrissage
+══════════════════════════════════════ */
+
+#hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: var(--offwhite);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=1800&q=90');
+  background-size: cover;
+  background-position: center 30%;
+  animation: heroZoom 18s ease-out forwards;
+  z-index: 0;
+}
+@keyframes heroZoom {
+  0%   { transform: scale(1.12); filter: brightness(.5) blur(6px); }
+  60%  { filter: brightness(.72) blur(0px); }
+  100% { transform: scale(1.03); filter: brightness(.62) blur(0px); }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right,
+      rgba(255,255,255,.92) 0%,
+      rgba(255,255,255,.6)  45%,
+      rgba(255,255,255,.1)  100%),
+    linear-gradient(to bottom,
+      rgba(255,255,255,.6) 0%,
+      transparent           40%,
+      rgba(255,255,255,.8) 100%);
+  z-index: 1;
+}
+
+.hero-fog {
+  position: absolute;
+  bottom: -10px; left: 0; right: 0;
+  height: 180px;
+  background: linear-gradient(to top, var(--white) 0%, transparent 100%);
+  z-index: 2;
+}
+
+/* ── Navbar ── */
+.hero-nav {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 4vw;
+  border-bottom: 1px solid rgba(0,36,125,.08);
+  background: rgba(255,255,255,.85);
+  backdrop-filter: blur(12px);
+}
+
+.nav-logo-img {
+  height: 38px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.uk-badge {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+.uk-badge span {
+  font-size: .65rem;
+  letter-spacing: .18em;
+  color: var(--blue);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.uk-flag-svg {
+  width: 42px;
+  height: 26px;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  flex-shrink: 0;
+}
+
+/* ── Pluie ── */
+#rain-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  opacity: .15;
+}
+
+/* ── Avion ── */
+.hero-plane {
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  transform: translateY(-55%) translateX(120vw) rotate(5deg);
+  z-index: 8;
+  pointer-events: none;
+  width: clamp(300px, 38vw, 560px);
+  filter:
+    drop-shadow(0 20px 50px rgba(0,36,125,.2))
+    drop-shadow(0 6px 16px rgba(0,0,0,.12));
+  opacity: 0;
+}
+
+/* ── Contenu texte ── */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  padding: 0 5vw;
+  margin-top: 5rem;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.3rem;
+}
+
+.hero-pretitle {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  opacity: 0;
+  transform: translateY(16px);
+}
+.hero-pretitle .line {
+  width: 35px; height: 2px;
+  background: var(--blue);
+}
+.hero-pretitle .text {
+  font-size: .68rem;
+  letter-spacing: .22em;
+  color: var(--blue);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.hero-title {
+  font-family: var(--font-title);
+  font-size: clamp(4rem, 9vw, 9.5rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+  color: var(--dark);
+}
+.hero-title .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(50px) rotateX(35deg);
+}
+.hero-title .word.red  { color: var(--red);  }
+.hero-title .word.blue { color: var(--blue); }
+
+.hero-subtitle {
+  font-size: clamp(.88rem, 1.6vw, 1.05rem);
+  font-weight: 400;
+  color: var(--grey);
+  line-height: 1.75;
+  opacity: 0;
+  transform: translateY(16px);
+  max-width: 400px;
+  border-left: 3px solid var(--blue);
+  padding-left: 1rem;
+}
+
+.hero-badges {
+  display: flex;
+  gap: .7rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(16px);
+}
+.badge {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .45rem .95rem;
+  border: 1.5px solid var(--blue);
+  border-radius: 30px;
+  font-size: .73rem;
+  letter-spacing: .05em;
+  color: var(--blue);
+  background: rgba(0,36,125,.05);
+  font-weight: 600;
+  transition: background .25s, color .25s;
+}
+.badge:hover { background: var(--blue); color: white; }
+.badge-icon { font-size: .9rem; }
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .9rem 2.2rem;
+  background: var(--red);
+  color: #fff;
+  font-size: .86rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: background .3s, transform .3s, box-shadow .3s;
+  box-shadow: 0 4px 20px rgba(207,20,43,.3);
+}
+.hero-cta:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(207,20,43,.45);
+}
+.hero-cta svg { transition: transform .3s; }
+.hero-cta:hover svg { transform: translateX(4px); }
+
+/* ── Cabine téléphonique ── */
+.phonebox {
+  position: absolute;
+  bottom: 50px; right: 3%;
+  z-index: 9;
+  perspective: 400px;
+  opacity: 0;
+  transform: translateX(50px);
+}
+.pb-body {
+  width: 58px;
+  transform-style: preserve-3d;
+  transform: rotateY(-15deg);
+  animation: pbFloat 4s ease-in-out infinite;
+}
+@keyframes pbFloat {
+  0%,100% { transform: rotateY(-15deg) translateY(0); }
+  50%      { transform: rotateY(-15deg) translateY(-10px); }
+}
+.pb-top {
+  width: 58px; height: 15px;
+  background: linear-gradient(180deg, #E82040, #CF142B);
+  border-radius: 5px 5px 0 0;
+  box-shadow: 4px 4px 0 #A01020, inset 0 2px 4px rgba(255,255,255,.2);
+}
+.pb-windows {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 5px 6px;
+  background: linear-gradient(180deg, #CF142B, #A01020);
+  box-shadow: 5px 0 0 #801018;
+}
+.pb-win {
+  height: 20px;
+  background: rgba(180,220,255,.45);
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 1px;
+}
+.pb-door {
+  width: 58px; height: 35px;
+  background: linear-gradient(180deg, #CF142B, #A01020);
+  border-top: 2px solid #801018;
+  box-shadow: 5px 0 0 #700e16;
+  position: relative;
+}
+.pb-door::after {
+  content: '';
+  position: absolute;
+  top: 6px; left: 9px; right: 9px; bottom: 6px;
+  background: rgba(180,220,255,.25);
+  border: 1px solid rgba(255,255,255,.2);
+}
+.pb-base {
+  width: 66px; height: 11px;
+  background: #A01020;
+  margin-left: -4px;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 5px 12px rgba(0,0,0,.2);
+}
+
+/* ── Big Ben ── */
+.bigben {
+  position: absolute;
+  bottom: 0; left: 4%;
+  z-index: 7;
+  opacity: 0;
+  transform: translateX(-30px);
+}
+.bb-spire {
+  width: 4px; height: 28px;
+  background: var(--blue);
+  margin: 0 auto;
+  border-radius: 2px 2px 0 0;
+}
+.bb-clock {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, #EAE6D0, #D8D2B8);
+  border: 2px solid #C0BA9A;
+  border-radius: 3px;
+  margin: 0 auto;
+  position: relative;
+  box-shadow: 3px 3px 0 #A8A280;
+}
+.bb-clock::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px solid var(--blue);
+  border-radius: 50%;
+  opacity: .5;
+}
+.bb-tower {
+  width: 32px; height: 120px;
+  background: linear-gradient(180deg, #EAE6D0, #D4D0BC);
+  margin: 0 auto;
+  box-shadow: 4px 0 0 #C0BCA8;
+  position: relative;
+}
+.bb-tower::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px, transparent 15px,
+    rgba(0,36,125,.06) 15px, rgba(0,36,125,.06) 17px
+  );
+}
+.bb-base {
+  width: 50px; height: 18px;
+  background: #D4D0BC;
+  margin: 0 auto;
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 #B8B4A0;
+}
+
+/* ── Scroll ── */
+.scroll-indicator {
+  position: absolute;
+  bottom: 1.8rem; left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex; flex-direction: column; align-items: center; gap: .4rem;
+  opacity: 0;
+}
+.scroll-indicator span {
+  font-size: .62rem; letter-spacing: .22em;
+  color: var(--blue); text-transform: uppercase; font-weight: 600;
+}
+.mouse {
+  width: 20px; height: 33px;
+  border: 1.5px solid var(--blue);
+  border-radius: 10px;
+  display: flex; justify-content: center; padding-top: 5px;
+}
+.wheel {
+  width: 3px; height: 7px;
+  background: var(--red);
+  border-radius: 2px;
+  animation: scrollAnim 1.8s ease-in-out infinite;
+}
+@keyframes scrollAnim {
+  0%   { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(11px); opacity: 0; }
+}

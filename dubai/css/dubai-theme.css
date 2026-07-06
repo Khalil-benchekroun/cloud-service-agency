@@ -1,0 +1,14 @@
+/* ══════════════════════════════════════
+   DUBAI-THEME.CSS — Palette Dubaï (gold/teal)
+   Surcharge les variables de main.css uniquement
+   sur cette page (sans affecter index.html)
+══════════════════════════════════════ */
+
+:root {
+  --red:        #C9A227; /* or accent — remplace le rouge UK */
+  --red-dark:   #9C7A1C;
+  --red-light:  #E8C547;
+  --blue:       #0C4A45; /* teal profond — remplace le bleu marine UK */
+  --blue-light: #146B63;
+  --gold:       #C8A84B; /* doré décoratif, conservé */
+}

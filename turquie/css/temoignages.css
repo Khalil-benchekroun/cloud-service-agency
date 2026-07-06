@@ -1,0 +1,133 @@
+/* ══════════════════════════════════════
+   TEMOIGNAGES.CSS — Section 04
+══════════════════════════════════════ */
+
+#temoignages {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--offwhite);
+  overflow: hidden;
+  padding: 6rem 0 5rem;
+  border-top: 4px solid var(--blue);
+}
+
+#temoignages::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 10% 50%, rgba(12,74,69,.05) 0%, transparent 55%),
+    radial-gradient(ellipse at 90% 30%, rgba(201,162,39,.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+#temoignages .section-header h2 { color: var(--dark); }
+#temoignages .section-header p  { color: var(--grey); }
+
+/* ── Compteurs ── */
+.temo-stats {
+  display: flex; justify-content: center;
+  gap: 4rem; margin-bottom: 4rem;
+  flex-wrap: wrap; padding: 0 2rem;
+}
+.temo-stat { text-align: center; opacity: 0; transform: translateY(20px); }
+.temo-stat .stat-num {
+  font-family: var(--font-title);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900; color: var(--red); line-height: 1; display: block;
+}
+.temo-stat .stat-label {
+  font-size: .75rem; color: var(--grey);
+  letter-spacing: .15em; text-transform: uppercase;
+  margin-top: .4rem; display: block;
+}
+
+/* ── Carousel ── */
+.temo-carousel {
+  position: relative; max-width: 1100px;
+  margin: 0 auto; padding: 0 4vw; overflow: hidden;
+}
+.temo-track {
+  display: flex; gap: 2rem;
+  transition: transform .6s cubic-bezier(.23,1,.32,1);
+  padding: 2rem 0;
+}
+
+/* ── Carte Postale ── */
+.postcard-wrap { flex: 0 0 340px; perspective: 1000px; cursor: pointer; }
+.postcard {
+  position: relative; width: 340px; height: 420px;
+  transform-style: preserve-3d;
+  transition: transform .8s cubic-bezier(.23,1,.32,1);
+  box-shadow: 0 8px 30px rgba(0,0,0,.1);
+  border-radius: 10px;
+}
+.postcard.flipped { transform: rotateY(180deg); }
+.postcard-front, .postcard-back {
+  position: absolute; inset: 0; border-radius: 10px;
+  backface-visibility: hidden; overflow: hidden;
+}
+.postcard-front { background-size: cover; background-position: center; }
+.postcard-front-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,.85) 100%);
+}
+.postcard-front-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; }
+.postcard-avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 3px solid var(--red); margin-bottom: .8rem;
+  display: block; background-size: cover; background-position: center;
+}
+.postcard-front-content h3 { font-family: var(--font-title); font-size: 1.3rem; color: #fff; margin-bottom: .2rem; }
+.postcard-front-content .pc-origin { font-size: .72rem; color: var(--red); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .6rem; }
+.pc-stars { display: flex; gap: .2rem; }
+.pc-star { color: #C8A84B; font-size: 1rem; opacity: 0; transform: scale(0); transition: opacity .3s, transform .3s; }
+.pc-star.lit { opacity: 1; transform: scale(1); }
+.pc-flip-hint {
+  position: absolute; top: 1rem; right: 1rem;
+  font-size: .65rem; color: rgba(255,255,255,.7);
+  background: rgba(0,0,0,.3); backdrop-filter: blur(4px);
+  padding: .3rem .7rem; border-radius: 20px; letter-spacing: .1em;
+}
+.pc-duration {
+  position: absolute; top: 1rem; left: 1rem;
+  background: var(--red); color: #fff;
+  font-size: .62rem; font-weight: 700; letter-spacing: .1em;
+  padding: .25rem .7rem; border-radius: 20px; text-transform: uppercase;
+}
+.postcard-back {
+  transform: rotateY(180deg);
+  background: #fdf8f0; padding: 1.5rem;
+  display: flex; flex-direction: column;
+}
+.postcard-back::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='4' height='4' viewBox='0 0 4 4' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 3h1v1H1V3zm2-2h1v1H3V1z' fill='%23e0d8c8' fill-opacity='0.4'/%3E%3C/svg%3E");
+  pointer-events: none; border-radius: 10px;
+}
+.pc-back-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; position: relative; }
+.pc-back-title { font-family: var(--font-title); font-size: 1rem; color: #8b4513; font-weight: 700; }
+.pc-back-city { font-size: .68rem; color: #aaa; margin-top: .2rem; }
+.pc-stamp { width: 52px; height: 52px; border: 2px solid var(--red); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: .6rem; color: var(--red); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; line-height: 1.2; transform: rotate(8deg); }
+.pc-stamp-icon { font-size: 1.2rem; margin-bottom: .1rem; }
+.pc-divider { width: 100%; height: 1px; background: #e0d8c8; margin-bottom: 1rem; position: relative; }
+.pc-divider::before { content: '✦'; position: absolute; left: 50%; transform: translateX(-50%); top: -8px; font-size: .7rem; color: #c0b898; background: #fdf8f0; padding: 0 .4rem; }
+.pc-back-text { font-family: 'Caveat', cursive; font-size: 1.1rem; color: #444; line-height: 1.7; flex: 1; position: relative; }
+.pc-back-footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; padding-top: .8rem; border-top: 1px dashed #e0d8c8; position: relative; }
+.pc-back-sig { font-family: 'Caveat', cursive; font-size: 1.2rem; color: #8b4513; }
+.pc-back-date { font-size: .65rem; color: #aaa; letter-spacing: .08em; }
+
+/* ── Nav carousel ── */
+.temo-nav { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 2.5rem; }
+.temo-btn {
+  width: 44px; height: 44px;
+  border: 1.5px solid rgba(201,162,39,.4); border-radius: 50%;
+  background: transparent; color: var(--dark);
+  font-size: 1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .25s, border-color .25s, color .25s;
+}
+.temo-btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
+.temo-dots { display: flex; gap: .5rem; }
+.temo-dot { width: 8px; height: 8px; border-radius: 50%; background: #ddd; cursor: pointer; transition: background .25s, transform .25s; }
+.temo-dot.active { background: var(--red); transform: scale(1.3); }

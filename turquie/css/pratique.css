@@ -1,0 +1,257 @@
+/* ══════════════════════════════════════
+   PRATIQUE.CSS — Section 05
+══════════════════════════════════════ */
+
+#pratique {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--white);
+  overflow: hidden;
+  padding: 6rem 0 5rem;
+}
+
+#pratique::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(to right, var(--red), var(--blue));
+}
+
+/* ── Header ── */
+#pratique .section-header h2 { color: var(--dark); }
+
+/* ══ MÉTÉO LIVE ══ */
+.meteo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  max-width: 800px;
+  margin: 0 auto 4rem;
+  padding: 1.8rem 3rem;
+  background: linear-gradient(135deg, #0d1117, #1a2744);
+  border-radius: 12px;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.meteo-city {
+  text-align: center;
+}
+.meteo-city-name {
+  font-size: .68rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: .3rem;
+}
+.meteo-temp {
+  font-family: var(--font-title);
+  font-size: 3rem;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+}
+.meteo-temp span { color: var(--red); }
+.meteo-desc {
+  font-size: .75rem;
+  color: #888;
+  margin-top: .3rem;
+}
+.meteo-icon {
+  font-size: 2.5rem;
+  animation: meteoFloat 3s ease-in-out infinite;
+}
+@keyframes meteoFloat {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-6px) rotate(5deg); }
+}
+.meteo-vs {
+  font-size: .75rem;
+  color: #555;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.meteo-arrow {
+  font-size: 1.5rem;
+  color: var(--red);
+  animation: arrowPulse 1.5s ease-in-out infinite;
+}
+@keyframes arrowPulse {
+  0%,100% { transform: translateX(0); opacity: .6; }
+  50%      { transform: translateX(6px); opacity: 1; }
+}
+
+/* ══ GRILLE CHIFFRES CLÉS ══ */
+.pratique-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto 4rem;
+  padding: 0 4vw;
+}
+.pratique-stat {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  border: 1.5px solid #eee;
+  border-radius: 10px;
+  background: #fff;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: border-color .3s, box-shadow .3s, transform .3s;
+  position: relative;
+  overflow: hidden;
+}
+.pratique-stat::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(to right, var(--blue), var(--red));
+  transform: scaleX(0);
+  transition: transform .4s ease;
+  transform-origin: left;
+}
+.pratique-stat:hover {
+  border-color: rgba(12,74,69,.15);
+  box-shadow: 0 12px 40px rgba(12,74,69,.08);
+  transform: translateY(-4px);
+}
+.pratique-stat:hover::before { transform: scaleX(1); }
+.pratique-stat-icon {
+  font-size: 2rem;
+  margin-bottom: .8rem;
+  display: block;
+}
+.pratique-stat-num {
+  font-family: var(--font-title);
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--blue);
+  line-height: 1;
+  display: block;
+}
+.pratique-stat-label {
+  font-size: .72rem;
+  color: var(--grey);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-top: .5rem;
+  display: block;
+}
+
+/* ══ CARTE VOL ANIMÉE ══ */
+.flight-map-section {
+  max-width: 900px;
+  margin: 0 auto 4rem;
+  padding: 0 4vw;
+  text-align: center;
+}
+.flight-map-title {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  color: var(--dark);
+  margin-bottom: .5rem;
+}
+.flight-map-sub {
+  font-size: .82rem;
+  color: var(--grey);
+  margin-bottom: 2rem;
+}
+.flight-map-container {
+  position: relative;
+  background: linear-gradient(135deg, #0d1117, #1a2744);
+  border-radius: 12px;
+  padding: 2rem;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+}
+#flight-svg {
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+}
+.flight-info-row {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+.flight-info-item {
+  text-align: center;
+}
+.flight-info-num {
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--red);
+}
+.flight-info-label {
+  font-size: .68rem;
+  color: #888;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-top: .2rem;
+}
+
+/* ══ FAQ ACCORDION ══ */
+.faq-section {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 4vw;
+}
+.faq-title {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  color: var(--dark);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.faq-item {
+  border-bottom: 1px solid #eee;
+  opacity: 0;
+  transform: translateY(15px);
+}
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--dark);
+  gap: 1rem;
+  transition: color .25s;
+}
+.faq-question:hover { color: var(--red); }
+.faq-chevron {
+  color: var(--red);
+  font-size: .8rem;
+  transition: transform .3s ease;
+  flex-shrink: 0;
+}
+.faq-item.open .faq-chevron { transform: rotate(180deg); }
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .4s ease, padding .3s ease;
+}
+.faq-item.open .faq-answer { max-height: 200px; padding-bottom: 1rem; }
+.faq-answer p {
+  font-size: .83rem;
+  color: var(--grey);
+  line-height: 1.75;
+  border-left: 3px solid var(--blue);
+  padding-left: 1rem;
+}

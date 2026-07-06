@@ -1,0 +1,12 @@
+/* ══════════════════════════════════════
+   TURQUIE-THEME.CSS — Palette Istanbul (rouge turc / or ottoman)
+══════════════════════════════════════ */
+
+:root {
+  --red:        #E30A17; /* rouge drapeau turc */
+  --red-dark:   #A80810;
+  --red-light:  #FF2530;
+  --blue:       #1A0F0F; /* fond sombre presque noir */
+  --blue-light: #3D1515;
+  --gold:       #C9A227; /* or ottoman */
+}
