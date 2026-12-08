@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Londres – Cloud Service Agency</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600&family=Caveat:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/quartiers.css" />
+  <link rel="stylesheet" href="css/carte3d.css" />
+  <link rel="stylesheet" href="css/metro.css" />
+  <link rel="stylesheet" href="css/programme.css" />
+  <link rel="stylesheet" href="css/temoignages.css" />
+  <link rel="stylesheet" href="css/pratique.css" />
+  <link rel="stylesheet" href="css/cta.css" />
+  <link rel="stylesheet" href="css/sounds.css" />
+  <link rel="stylesheet" href="css/transitions.css" />
+  <link rel="stylesheet" href="css/cursor.css" />
+  <link rel="stylesheet" href="css/rain-interactive.css" />
+  <link rel="stylesheet" href="css/night-mode.css" />
+  <link rel="stylesheet" href="css/phonebox3d.css" />
+  <link rel="stylesheet" href="css/easter-egg.css" />
+  <link rel="stylesheet" href="css/plane-parallax.css" />
+
+  <script src="js/loader.js"></script>
+</head>
+<body>
+
+  <!-- Bouton retour home -->
+  <a href="../index.html" class="home-back-btn">
+    ← Toutes les destinations
+  </a>
+
+  <!-- Navigation globale dots -->
+  <div class="global-nav"></div>
+
+  <!-- Bouton sons ambiance -->
+  <button id="sound-toggle">
+    <span class="sound-icon">🔇</span>
+    <span class="sound-label">Ambiance</span>
+    <div class="sound-waves">
+      <div class="sound-wave"></div>
+      <div class="sound-wave"></div>
+      <div class="sound-wave"></div>
+      <div class="sound-wave"></div>
+      <div class="sound-wave"></div>
+    </div>
+  </button>
+
+  <!-- ══ SECTION 01 — HERO ══ -->
+  <section id="hero">
+    <canvas id="rain-canvas"></canvas>
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-fog"></div>
+
+    <nav class="hero-nav">
+      <img src="assets/images/logo cloud.png" alt="Cloud Service Agency" class="nav-logo-img" />
+      <div class="uk-badge">
+        <svg class="uk-flag-svg" viewBox="0 0 60 36" xmlns="http://www.w3.org/2000/svg">
+          <rect width="60" height="36" fill="#00247D"/>
+          <path d="M0,0 L60,36 M60,0 L0,36" stroke="white" stroke-width="7.2"/>
+          <path d="M0,0 L60,36" stroke="#CF142B" stroke-width="4.8" clip-path="url(#upper)"/>
+          <path d="M60,0 L0,36" stroke="#CF142B" stroke-width="4.8" clip-path="url(#lower)"/>
+          <clipPath id="upper"><polygon points="0,0 60,0 60,18 0,18"/></clipPath>
+          <clipPath id="lower"><polygon points="0,18 60,18 60,36 0,36"/></clipPath>
+          <rect x="24" y="0" width="12" height="36" fill="white"/>
+          <rect x="0" y="13.5" width="60" height="9" fill="white"/>
+          <rect x="25.5" y="0" width="9" height="36" fill="#CF142B"/>
+          <rect x="0" y="15" width="60" height="6" fill="#CF142B"/>
+        </svg>
+        <span>United Kingdom</span>
+      </div>
+    </nav>
+
+    <img class="hero-plane" src="assets/images/135256-airplane-plane.png" alt="Avion" />
+
+    <div class="hero-content">
+      <div class="hero-pretitle" id="pretitle">
+        <span class="line"></span>
+        <span class="text">Cloud Service Agency · Séjour Linguistique</span>
+        <span class="line"></span>
+      </div>
+      <h1 class="hero-title">
+        <span class="word" id="w1">LON</span><span class="word red" id="w2">DON</span>
+      </h1>
+      <p class="hero-subtitle" id="subtitle">
+        Atterrissez dans la capitale mondiale de l'anglais.<br/>
+        Une expérience qui change une vie.
+      </p>
+      <div class="hero-badges" id="badges">
+        <div class="badge"><span class="badge-icon">🎓</span><span>Certifié IELTS</span></div>
+        <div class="badge"><span class="badge-icon">✈</span><span>Depuis Casablanca</span></div>
+        <div class="badge"><span class="badge-icon">🏛</span><span>Cœur de Londres</span></div>
+      </div>
+      <a href="#cta" class="hero-cta" id="hero-cta">
+        <span>Réserver mon séjour</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="phonebox" id="phonebox">
+      <div class="pb-body">
+        <div class="pb-top"></div>
+        <div class="pb-windows">
+          <div class="pb-win"></div>
+          <div class="pb-win"></div>
+          <div class="pb-win"></div>
+        </div>
+        <div class="pb-door"></div>
+        <div class="pb-base"></div>
+      </div>
+    </div>
+
+    <div class="bigben" id="bigben">
+      <div class="bb-spire"></div>
+      <div class="bb-clock"></div>
+      <div class="bb-tower"></div>
+      <div class="bb-base"></div>
+    </div>
+
+    <div class="scroll-indicator" id="scroll-ind">
+      <div class="mouse"><div class="wheel"></div></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 02 — QUARTIERS ══ -->
+  <section id="quartiers">
+    <div class="section-header">
+      <div class="section-label">02 · Londres</div>
+      <h2>Quartiers <span>Iconiques</span></h2>
+      <p>Choisissez votre quartier — entrez dans Londres.</p>
+    </div>
+    <div class="portes-container"></div>
+    <div class="portes-hint">✦ Cliquez sur une porte pour entrer dans le quartier ✦</div>
+  </section>
+
+  <!-- ══ PORTAIL IMMERSIF ══ -->
+  <div class="portail" id="portail">
+    <div class="portail-video-wrap"></div>
+    <div class="portail-photo-bg" style="display:none; position:absolute; inset:0; background-size:cover; background-position:center; filter:brightness(.45) saturate(1.2); z-index:0;"></div>
+    <div class="portail-overlay"></div>
+    <div class="portail-pois"></div>
+    <button class="portail-close">✕</button>
+    <button class="portail-sound">🔇</button>
+    <div class="portail-content">
+      <div class="portail-label"></div>
+      <h2 class="portail-title"></h2>
+      <p class="portail-desc"></p>
+      <div class="portail-tags"></div>
+      <div class="portail-stats"></div>
+      <button class="portail-360-btn">🔄 Vue 360°</button>
+      <button class="portail-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'}); document.querySelector('.portail-close').click();">
+        Inclure dans mon séjour ✈
+      </button>
+    </div>
+    <div class="portail-nav-arrows">
+      <button class="portail-arrow portail-prev">←</button>
+      <button class="portail-arrow portail-next">→</button>
+    </div>
+    <div class="portail-dots">
+      <div class="portail-dot active"></div>
+      <div class="portail-dot"></div>
+      <div class="portail-dot"></div>
+      <div class="portail-dot"></div>
+      <div class="portail-dot"></div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION CARTE LONDRES ══ -->
+  <section id="carte3d">
+    <div class="section-header">
+      <div class="section-label">02.5 · Explorer</div>
+      <h2>Londres <span>Interactive</span></h2>
+      <p>Explorez les quartiers — cliquez pour entrer dans chacun.</p>
+    </div>
+    <div class="map-container">
+      <div class="map-frame">
+        <div class="map-inner"></div>
+      </div>
+      <div class="map-tooltip"></div>
+      <div class="map-legend"></div>
+      <div class="map-hint">✦ Survolez un quartier · Cliquez pour explorer ✦</div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION MÉTRO ══ -->
+  <section id="metro">
+    <div class="section-header">
+      <div class="section-label">03 · Underground</div>
+      <h2>The <span>London Underground</span></h2>
+      <p>Voyagez à travers Londres comme un vrai Londonien.</p>
+    </div>
+    <div class="metro-window-wrap">
+      <div class="metro-frame">
+        <div class="metro-top-bar">
+          <span class="metro-line-name">Circle Line · Eastbound</span>
+          <div class="metro-underground-logo">
+            <div class="metro-circle"></div>
+            <span class="metro-u-text">UNDERGROUND</span>
+          </div>
+        </div>
+        <div class="metro-window">
+          <div class="metro-scene">
+            <div class="metro-tunnel">
+              <div class="metro-cable"></div>
+              <div class="metro-cable"></div>
+              <div class="metro-cable"></div>
+              <div class="metro-wall metro-wall-left"></div>
+              <div class="metro-wall metro-wall-right"></div>
+              <div class="metro-light" style="animation-delay:0s"></div>
+              <div class="metro-light" style="animation-delay:1.5s"></div>
+              <div class="metro-light" style="animation-delay:3s"></div>
+            </div>
+            <div class="metro-station-img"></div>
+          </div>
+          <div class="metro-glass"></div>
+          <div class="metro-speed-blur"></div>
+        </div>
+        <div class="metro-bottom-bar"><div class="metro-stations-track"></div></div>
+        <div class="metro-info">
+          <div class="metro-next-info">Prochaine station : <span>Westminster</span></div>
+          <div class="metro-speed">~ 42 km/h</div>
+        </div>
+      </div>
+      <button class="metro-stop-btn">🚉 S'arrêter à cette station</button>
+      <div class="metro-controls">
+        <button class="metro-ctrl metro-prev">←</button>
+        <button class="metro-ctrl metro-play active">⏸</button>
+        <button class="metro-ctrl metro-next-btn">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 04 — PROGRAMME ══ -->
+  <section id="programme">
+    <div class="section-header">
+      <div class="section-label">04 · Votre séjour</div>
+      <h2>Le <span>Programme</span></h2>
+      <p>Cours, hébergement et activités — tout ce dont vous avez besoin.</p>
+    </div>
+    <div class="prog-tabs">
+      <button class="prog-tab active" data-panel="panel-cours"><span class="prog-tab-icon">📚</span> Cours</button>
+      <button class="prog-tab" data-panel="panel-semaine"><span class="prog-tab-icon">🗓</span> Semaine Type</button>
+      <button class="prog-tab" data-panel="panel-hebergement"><span class="prog-tab-icon">🏠</span> Hébergement</button>
+      <button class="prog-tab" data-panel="panel-inclus"><span class="prog-tab-icon">✈</span> Tout Inclus</button>
+    </div>
+    <div class="prog-panels">
+
+      <div class="prog-panel active" id="panel-cours">
+        <div class="cours-grid">
+          <div class="cours-card"><span class="cours-card-icon">🎯</span><h3>Anglais Général</h3><div class="cours-level">A1 → C2 · Tous niveaux</div><p>Maîtrisez l'anglais du quotidien — conversation, grammaire, vocabulaire.</p><div class="level-bar"><div class="level-fill" style="--level:100%"></div></div><div class="level-label">Tous niveaux acceptés</div></div>
+          <div class="cours-card"><span class="cours-card-icon">💼</span><h3>Business English</h3><div class="cours-level">B1 → C2 · Intermédiaire+</div><p>L'anglais professionnel pour les réunions, emails et négociations.</p><div class="level-bar"><div class="level-fill" style="--level:70%"></div></div><div class="level-label">Niveau B1 minimum requis</div></div>
+          <div class="cours-card"><span class="cours-card-icon">🎓</span><h3>Prépa IELTS</h3><div class="cours-level">B2 → C2 · Avancé</div><p>Programme intensif avec simulations d'examen et correction personnalisée.</p><div class="level-bar"><div class="level-fill" style="--level:80%"></div></div><div class="level-label">Score cible : 6.5 à 8.0</div></div>
+          <div class="cours-card"><span class="cours-card-icon">🗣</span><h3>Conversation Club</h3><div class="cours-level">A2 → C2 · Tous niveaux</div><p>Sessions de conversation avec des natifs londoniens.</p><div class="level-bar"><div class="level-fill" style="--level:100%"></div></div><div class="level-label">Tous niveaux bienvenus</div></div>
+          <div class="cours-card"><span class="cours-card-icon">🏛</span><h3>English & Culture</h3><div class="cours-level">A2 → B2 · Débutant+</div><p>Apprenez l'anglais à travers la culture britannique.</p><div class="level-bar"><div class="level-fill" style="--level:60%"></div></div><div class="level-label">Niveau A2 minimum requis</div></div>
+          <div class="cours-card"><span class="cours-card-icon">📝</span><h3>Prépa TOEFL / Cambridge</h3><div class="cours-level">B2 → C2 · Avancé</div><p>Certifications reconnues mondialement. Coaching individuel.</p><div class="level-bar"><div class="level-fill" style="--level:85%"></div></div><div class="level-label">Niveau B2 minimum requis</div></div>
+        </div>
+        <div class="section-label" style="justify-content:center; margin:2rem 0 1.5rem;">Certifications reconnues</div>
+        <div class="certif-row">
+          <div class="certif-badge"><span class="certif-icon">🏆</span><span class="certif-name">IELTS</span><span class="certif-desc">Universités mondiales</span></div>
+          <div class="certif-badge"><span class="certif-icon">🎖</span><span class="certif-name">TOEFL</span><span class="certif-desc">États-Unis & Canada</span></div>
+          <div class="certif-badge"><span class="certif-icon">📜</span><span class="certif-name">Cambridge</span><span class="certif-desc">Reconnu à vie</span></div>
+          <div class="certif-badge"><span class="certif-icon">💎</span><span class="certif-name">Trinity</span><span class="certif-desc">Europe & UK</span></div>
+        </div>
+      </div>
+
+      <div class="prog-panel" id="panel-semaine">
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">Lundi — 08h30</div><div class="timeline-card"><span class="tl-icon">☀️</span><h4>Accueil & Placement Test</h4><p>Test de niveau, rencontre des autres étudiants et briefing de la semaine.</p></div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">Lundi au Vendredi — 09h00 → 12h30</div><div class="timeline-card"><span class="tl-icon">📚</span><h4>Cours Intensifs du Matin</h4><p>3h30 de cours avec professeurs natifs. Groupes de 8 étudiants maximum.</p></div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">Chaque Jour — 12h30 → 14h00</div><div class="timeline-card"><span class="tl-icon">🍜</span><h4>Déjeuner à Londres</h4><p>Borough Market, Camden Market, Brick Lane — chaque jour une nouvelle aventure.</p></div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">Lun, Mer, Ven — 14h00 → 16h00</div><div class="timeline-card"><span class="tl-icon">🏛</span><h4>Visites Culturelles</h4><p>British Museum, Tate Modern, Tower of London — en anglais avec guide natif.</p></div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">Mar & Jeu — 14h00 → 16h00</div><div class="timeline-card"><span class="tl-icon">🗣</span><h4>Conversation Club</h4><p>Sessions avec des étudiants londoniens pour progresser naturellement.</p></div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">Chaque Soir — 18h00</div><div class="timeline-card"><span class="tl-icon">🌆</span><h4>Activités Optionnelles</h4><p>Théâtre West End, pub quiz, cours de cuisine britannique.</p></div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">Week-end</div><div class="timeline-card"><span class="tl-icon">🚂</span><h4>Excursions</h4><p>Oxford, Cambridge, Brighton, Stonehenge — explorez l'Angleterre.</p></div></div>
+        </div>
+      </div>
+
+      <div class="prog-panel" id="panel-hebergement">
+        <div class="hebergement-grid">
+          <div class="heb-card"><div class="heb-img" style="background-image:url('https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=80')"></div><div class="heb-content"><h3>Famille d'Accueil</h3><div class="heb-sub">Immersion totale</div><ul class="heb-features"><li>Chambre privée chez une famille britannique</li><li>Petit-déjeuner et dîner inclus</li><li>Pratique de l'anglais 24h/24</li><li>Environnement sécurisé et chaleureux</li></ul></div></div>
+          <div class="heb-card recommended"><div class="heb-recommended-badge">⭐ Recommandé</div><div class="heb-img" style="background-image:url('https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&q=80')"></div><div class="heb-content"><h3>Résidence Étudiante</h3><div class="heb-sub">Social & Moderne</div><ul class="heb-features"><li>Studio ou chambre en coloc internationale</li><li>Cuisine commune équipée</li><li>WiFi haut débit inclus</li><li>Idéal pour se faire des amis du monde entier</li></ul></div></div>
+          <div class="heb-card"><div class="heb-img" style="background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80')"></div><div class="heb-content"><h3>Hôtel / Appart-Hôtel</h3><div class="heb-sub">Confort & Liberté</div><ul class="heb-features"><li>Chambre individuelle avec salle de bain privée</li><li>Service hôtelier complet</li><li>Idéal pour les professionnels</li><li>Petit-déjeuner buffet inclus</li></ul></div></div>
+        </div>
+      </div>
+
+      <div class="prog-panel" id="panel-inclus">
+        <div class="inclus-intro">
+          <div class="inclus-intro-badge">✈ Prise en charge complète</div>
+          <h3 class="inclus-intro-title">
+            Cloud Service Agency organise votre séjour<br/>
+            <span>de A à Z — du Maroc jusqu'au retour</span>
+          </h3>
+          <p class="inclus-intro-desc">
+            Vous serez pris en charge dès le départ du Maroc jusqu'à votre retour.
+            Logement à <strong>International Hall London</strong>, l'une des résidences les plus
+            prisées de la capitale britannique, en plein cœur de Bloomsbury.
+          </p>
+          <div class="inclus-hall">
+            <div class="inclus-hall-img" style="background-image:url('https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=800&q=80')"></div>
+            <div class="inclus-hall-info">
+              <div class="inclus-hall-name">🏛 International Hall London</div>
+              <div class="inclus-hall-location">📍 Bloomsbury, Central London · WC1N 1AR</div>
+              <div class="inclus-hall-desc">Résidence emblématique de l'Université de Londres. Chambres modernes, espaces communs, cafétéria et accès direct au métro.</div>
+            </div>
+          </div>
+        </div>
+        <div class="inclus-title-section">
+          <div class="section-label" style="justify-content:center; margin-bottom:1rem;">Le prix du séjour comprend</div>
+        </div>
+        <div class="inclus-grid">
+          <div class="inclus-card">
+            <div class="inclus-card-icon" style="background:linear-gradient(135deg,#CF142B,#E82040)">✈</div>
+            <div class="inclus-card-content">
+              <div class="inclus-card-title">Billet d'Avion Aller-Retour</div>
+              <div class="inclus-card-desc">Vol direct Casablanca ↔ Londres inclus. Royal Air Maroc ou Air Arabia selon disponibilités.</div>
+            </div>
+            <div class="inclus-card-check">✓</div>
+          </div>
+          <div class="inclus-card">
+            <div class="inclus-card-icon" style="background:linear-gradient(135deg,#00247D,#1A3A9A)">🚌</div>
+            <div class="inclus-card-content">
+              <div class="inclus-card-title">Transport Aéroport ↔ Hébergement</div>
+              <div class="inclus-card-desc">Transfert aller-retour depuis l'aéroport de Londres Heathrow et services d'accompagnement pendant toute la durée du séjour.</div>
+            </div>
+            <div class="inclus-card-check">✓</div>
+          </div>
+          <div class="inclus-card">
+            <div class="inclus-card-icon" style="background:linear-gradient(135deg,#1B5E20,#2E7D32)">🏨</div>
+            <div class="inclus-card-content">
+              <div class="inclus-card-title">Hébergement — International Hall</div>
+              <div class="inclus-card-desc">Logement en résidence universitaire au cœur de Londres. Chambre individuelle avec accès aux espaces communs et WiFi illimité.</div>
+            </div>
+            <div class="inclus-card-check">✓</div>
+          </div>
+          <div class="inclus-card">
+            <div class="inclus-card-icon" style="background:linear-gradient(135deg,#F59E0B,#D97706)">🍳</div>
+            <div class="inclus-card-content">
+              <div class="inclus-card-title">Repas — Petit-Déjeuner & Dîner</div>
+              <div class="inclus-card-desc">Deux repas par jour inclus à la cafétéria de la résidence. Menu varié avec options halal disponibles.</div>
+            </div>
+            <div class="inclus-card-check">✓</div>
+          </div>
+          <div class="inclus-card">
+            <div class="inclus-card-icon" style="background:linear-gradient(135deg,#8B5CF6,#7C3AED)">🎟</div>
+            <div class="inclus-card-content">
+              <div class="inclus-card-title">Réservations & Droits d'Entrée</div>
+              <div class="inclus-card-desc">Toutes les réservations et billets d'entrée pour les visites culturelles du programme — British Museum, Tower of London, Tate Modern...</div>
+            </div>
+            <div class="inclus-card-check">✓</div>
+          </div>
+          <div class="inclus-card">
+            <div class="inclus-card-icon" style="background:linear-gradient(135deg,#EC4899,#DB2777)">📱</div>
+            <div class="inclus-card-content">
+              <div class="inclus-card-title">Carte SIM Téléphonique</div>
+              <div class="inclus-card-desc">Communication illimitée avec le reste du groupe et l'accompagnateur pendant toute la durée du séjour.</div>
+            </div>
+            <div class="inclus-card-check">✓</div>
+          </div>
+          <div class="inclus-card inclus-card-full">
+            <div class="inclus-card-icon" style="background:linear-gradient(135deg,#0EA5E9,#0284C7)">🚇</div>
+            <div class="inclus-card-content">
+              <div class="inclus-card-title">Tickets de Transport Illimités</div>
+              <div class="inclus-card-desc">Accès illimité à tous les moyens de transport londoniens pendant toute la durée du séjour — Bus, Métro (Underground), Train (Overground & Elizabeth Line). Explorez Londres librement sans contrainte.</div>
+            </div>
+            <div class="inclus-card-check">✓</div>
+          </div>
+        </div>
+        <div class="inclus-guarantee">
+          <div class="inclus-guarantee-icon">🛡</div>
+          <div class="inclus-guarantee-text">
+            <strong>Accompagnement 24h/24</strong> — Un responsable Cloud Service Agency est disponible à tout moment pendant toute la durée du séjour pour assurer votre sécurité et votre confort.
+          </div>
+        </div>
+        <div style="text-align:center; margin-top:2rem;">
+          <a href="#cta" class="hero-cta" style="display:inline-flex; text-decoration:none;">
+            <span>Réserver mon séjour tout inclus</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ SECTION 05 — TÉMOIGNAGES ══ -->
+  <section id="temoignages">
+    <div class="section-header">
+      <div class="section-label">05 · Ils l'ont vécu</div>
+      <h2>Leurs <span>Cartes Postales</span></h2>
+      <p>Des étudiants marocains qui ont vécu Londres. Cliquez pour lire leur message.</p>
+    </div>
+    <div class="temo-stats">
+      <div class="temo-stat"><span class="stat-num" id="count-etudiants">0</span><span class="stat-label">Étudiants marocains</span></div>
+      <div class="temo-stat"><span class="stat-num" id="count-satisfaction">0</span><span class="stat-label">Taux de satisfaction</span></div>
+      <div class="temo-stat"><span class="stat-num" id="count-note">0</span><span class="stat-label">Note moyenne</span></div>
+    </div>
+    <div class="temo-carousel"><div class="temo-track"></div></div>
+    <div class="temo-nav">
+      <button class="temo-btn temo-prev">←</button>
+      <div class="temo-dots"></div>
+      <button class="temo-btn temo-next">→</button>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 06 — INFOS PRATIQUES ══ -->
+  <section id="pratique">
+    <div class="section-header">
+      <div class="section-label">06 · Préparez votre voyage</div>
+      <h2>Infos <span>Pratiques</span></h2>
+      <p>Tout ce que vous devez savoir avant de décoller.</p>
+    </div>
+    <div class="meteo-banner">
+      <div class="meteo-city">
+        <div class="meteo-city-name">🇲🇦 Casablanca</div>
+        <div class="meteo-temp"><span id="casa-temp">28°C</span></div>
+        <div class="meteo-desc" id="casa-desc">Ensoleillé</div>
+        <div class="meteo-icon" id="casa-icon">☀️</div>
+      </div>
+      <div>
+        <div class="meteo-vs">vs</div>
+        <div class="meteo-arrow">✈ →</div>
+      </div>
+      <div class="meteo-city">
+        <div class="meteo-city-name">🇬🇧 Londres</div>
+        <div class="meteo-temp"><span id="london-temp">14°C</span></div>
+        <div class="meteo-desc" id="london-desc">Nuageux · Pluie légère</div>
+        <div class="meteo-icon" id="london-icon">🌧</div>
+      </div>
+    </div>
+    <div class="pratique-stats">
+      <div class="pratique-stat"><span class="pratique-stat-icon">✈</span><span class="pratique-stat-num" id="stat-vol">0</span><span class="pratique-stat-label">Vol direct Casa → Londres</span></div>
+      <div class="pratique-stat"><span class="pratique-stat-icon">💰</span><span class="pratique-stat-num" id="stat-budget">0</span><span class="pratique-stat-label">Budget moyen tout inclus</span></div>
+      <div class="pratique-stat"><span class="pratique-stat-icon">🏫</span><span class="pratique-stat-num" id="stat-ecoles">0</span><span class="pratique-stat-label">Écoles partenaires à Londres</span></div>
+      <div class="pratique-stat"><span class="pratique-stat-icon">🛂</span><span class="pratique-stat-num" id="stat-visa">0</span><span class="pratique-stat-label">Visa étudiant disponible</span></div>
+    </div>
+    <div class="flight-map-section">
+      <h3 class="flight-map-title">Casablanca → Londres</h3>
+      <p class="flight-map-sub">3h20 de vol direct — et toute une vie change</p>
+      <div class="flight-map-container">
+        <svg id="flight-svg" viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg">
+          <rect width="800" height="320" fill="#0d1a2d"/>
+          <path d="M 400 60 Q 420 50 450 55 Q 480 60 500 80 Q 520 100 510 130 Q 500 160 480 170 Q 460 180 440 175 Q 420 170 410 150 Q 400 130 400 110 Z" fill="#1a3a2a" opacity=".7"/>
+          <path d="M 310 80 Q 330 70 350 75 Q 370 80 375 100 Q 380 120 365 135 Q 350 150 330 145 Q 310 140 305 120 Q 300 100 310 80 Z" fill="#1a3a2a" opacity=".7"/>
+          <path d="M 340 230 Q 370 220 400 225 Q 430 230 440 250 Q 450 270 430 280 Q 410 290 380 285 Q 350 280 340 260 Q 330 240 340 230 Z" fill="#1a3a2a" opacity=".7"/>
+          <path id="flight-path" d="M 375 270 Q 300 180 340 110" fill="none" stroke="#CF142B" stroke-width="2" stroke-dasharray="8 6" opacity=".7"/>
+          <circle cx="375" cy="270" r="5" fill="#CF142B"/>
+          <text x="385" y="274" fill="#fff" font-size="11" font-family="Arial">Casablanca 🇲🇦</text>
+          <circle cx="340" cy="110" r="5" fill="#CF142B"/>
+          <text x="350" y="107" fill="#fff" font-size="11" font-family="Arial">Londres 🇬🇧</text>
+          <text id="flight-plane" font-size="16" fill="#fff">✈</text>
+        </svg>
+        <div class="flight-info-row">
+          <div class="flight-info-item"><div class="flight-info-num">3h20</div><div class="flight-info-label">Durée du vol</div></div>
+          <div class="flight-info-item"><div class="flight-info-num">2 413 km</div><div class="flight-info-label">Distance</div></div>
+          <div class="flight-info-item"><div class="flight-info-num">RAM · AT</div><div class="flight-info-label">Compagnies directes</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="faq-section">
+      <h3 class="faq-title">Questions <span style="color:var(--red)">Fréquentes</span></h3>
+      <div class="faq-item"><button class="faq-question">Faut-il un visa pour étudier à Londres ?<span class="faq-chevron">▼</span></button><div class="faq-answer"><p>Pour un séjour inférieur à 6 mois, les citoyens marocains n'ont pas besoin de visa étudiant. Un visa touriste suffit.</p></div></div>
+      <div class="faq-item"><button class="faq-question">Quel niveau d'anglais faut-il avoir ?<span class="faq-chevron">▼</span></button><div class="faq-answer"><p>Aucun niveau minimum requis. Vous passerez un test de placement à votre arrivée.</p></div></div>
+      <div class="faq-item"><button class="faq-question">Les certifications sont-elles reconnues internationalement ?<span class="faq-chevron">▼</span></button><div class="faq-answer"><p>Oui, toutes nos écoles partenaires sont accréditées par British Council et English UK.</p></div></div>
+      <div class="faq-item"><button class="faq-question">Puis-je travailler pendant mon séjour ?<span class="faq-chevron">▼</span></button><div class="faq-answer"><p>Avec un visa touriste, le travail n'est pas autorisé. Pour les séjours de plus de 6 mois avec visa étudiant, vous pouvez travailler jusqu'à 20h par semaine.</p></div></div>
+      <div class="faq-item"><button class="faq-question">Comment se passe l'accompagnement ?<span class="faq-chevron">▼</span></button><div class="faq-answer"><p>De A à Z : choix de l'école, hébergement, démarches administratives, accueil à l'aéroport et suivi 24h/24 par WhatsApp.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 07 — CTA PASSEPORT ══ -->
+  <section id="cta">
+    <div class="bus-london">
+      <div class="bus-body">
+        <div class="bus-windows">
+          <div class="bus-win"></div>
+          <div class="bus-win"></div>
+          <div class="bus-win"></div>
+          <div class="bus-win"></div>
+        </div>
+      </div>
+      <div class="bus-bottom"></div>
+      <div class="bus-wheels">
+        <div class="bus-wheel"></div>
+        <div class="bus-wheel"></div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-label">07 · Votre aventure commence</div>
+      <h2>Votre <span>Passeport</span></h2>
+      <p>Remplissez votre demande — nous vous répondons sous 24h sur WhatsApp.</p>
+    </div>
+
+    <div class="passport-scene">
+      <div class="passport-book">
+        <div class="passport-spine"></div>
+        <div class="passport-back"></div>
+        <div class="passport-pages"></div>
+        <div class="passport-cover">
+          <div class="passport-star">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="18,2 21.5,13 33,13 23.5,20 27,31 18,24 9,31 12.5,20 3,13 14.5,13"
+                       fill="#C8A84B" stroke="#A07030" stroke-width=".5"/>
+            </svg>
+          </div>
+          <div class="passport-line"></div>
+          <div class="passport-cover-country">Royaume du Maroc<br/>المملكة المغربية</div>
+          <div class="passport-cover-title">Passeport</div>
+          <div class="passport-line"></div>
+          <div class="passport-cover-sub">Linguistique · Londres ✈</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-form-section">
+      <div class="form-progress">
+        <div class="form-step-dot active">1</div>
+        <div class="form-step-line"></div>
+        <div class="form-step-dot">2</div>
+        <div class="form-step-line"></div>
+        <div class="form-step-dot">3</div>
+      </div>
+      <div class="form-panel active" id="step-1">
+        <div class="form-panel-title">Votre Profil</div>
+        <div class="form-panel-sub">Dites-nous qui vous êtes</div>
+        <div class="form-group"><label class="form-label">Prénom</label><input type="text" id="f-prenom" class="form-input" placeholder="Votre prénom" /></div>
+        <div class="form-group"><label class="form-label">Niveau d'anglais actuel</label><select id="f-niveau" class="form-select"><option value="">Choisissez votre niveau</option><option>Débutant complet (A1)</option><option>Élémentaire (A2)</option><option>Intermédiaire (B1)</option><option>Intermédiaire supérieur (B2)</option><option>Avancé (C1)</option><option>Maîtrise (C2)</option></select></div>
+        <div class="form-group"><label class="form-label">Objectif principal</label><select id="f-objectif" class="form-select"><option value="">Quel est votre objectif ?</option><option>Améliorer mon anglais général</option><option>Passer la certification IELTS</option><option>Anglais professionnel</option><option>Découvrir Londres et la culture UK</option><option>Préparer des études à l'étranger</option></select></div>
+        <div class="form-actions"><button class="form-btn-next" data-next="2">Suivant →</button></div>
+      </div>
+      <div class="form-panel" id="step-2">
+        <div class="form-panel-title">Votre Séjour</div>
+        <div class="form-panel-sub">Personnalisez votre expérience</div>
+        <div class="form-group"><label class="form-label">Durée souhaitée</label><div class="duration-options"><div class="duration-opt" data-weeks="2 semaines"><span class="dur-weeks">2</span><span class="dur-label">semaines</span></div><div class="duration-opt selected" data-weeks="4 semaines"><span class="dur-weeks">4</span><span class="dur-label">semaines</span></div><div class="duration-opt" data-weeks="8 semaines"><span class="dur-weeks">8</span><span class="dur-label">semaines</span></div><div class="duration-opt" data-weeks="12 semaines"><span class="dur-weeks">12</span><span class="dur-label">semaines</span></div></div></div>
+        <div class="form-group"><label class="form-label">Type de cours</label><select id="f-type" class="form-select"><option>Anglais Général</option><option>Business English</option><option>Préparation IELTS</option><option>Préparation TOEFL / Cambridge</option><option>Conversation Club</option><option>English & Culture</option></select></div>
+        <div class="form-group"><label class="form-label">Type d'hébergement</label><select id="f-heb" class="form-select"><option>Résidence Étudiante (Recommandé)</option><option>Famille d'Accueil Britannique</option><option>Hôtel / Appart-Hôtel</option></select></div>
+        <div class="form-actions"><button class="form-btn-back" data-back="1">← Retour</button><button class="form-btn-next" data-next="3">Suivant →</button></div>
+      </div>
+      <div class="form-panel" id="step-3">
+        <div class="form-panel-title">Vos Coordonnées</div>
+        <div class="form-panel-sub">On vous contacte sous 24h sur WhatsApp</div>
+        <div class="form-group"><label class="form-label">Email</label><input type="email" id="f-email" class="form-input" placeholder="votre@email.com" /></div>
+        <div class="form-group"><label class="form-label">Téléphone WhatsApp</label><input type="tel" id="f-tel" class="form-input" placeholder="+212 6XX XXX XXX" /></div>
+        <div class="form-group"><label class="form-label">Période souhaitée</label><select class="form-select"><option>Été 2025 (Juin - Août)</option><option>Automne 2025 (Sept - Nov)</option><option>Hiver 2025-2026 (Déc - Fév)</option><option>Printemps 2026 (Mars - Mai)</option><option>Flexible — selon disponibilités</option></select></div>
+        <div class="form-actions"><button class="form-btn-back" data-back="2">← Retour</button><button class="form-btn-next" data-next="4">Envoyer ma demande ✈</button></div>
+      </div>
+      <div class="form-success">
+        <div class="success-stamp"><span class="success-stamp-icon">✈</span><span class="success-stamp-text">Approuvé</span></div>
+        <div class="success-title">Demande envoyée !</div>
+        <div class="success-desc">Votre passeport pour Londres est prêt.<br/>Notre équipe vous contacte sous 24h sur WhatsApp.</div>
+        <a href="#" class="success-whatsapp" target="_blank"><span class="success-whatsapp-icon">💬</span>Continuer sur WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="cta-footer">
+      <div class="cta-footer-logo">Cloud Service <span>Agency</span></div>
+      <div class="cta-footer-links">
+        <a href="../index.html">← Toutes les destinations</a>
+        <a href="https://wa.me/212669621713" target="_blank">WhatsApp</a>
+        <a href="mailto:contact@cloudserviceagency.com">Email</a>
+      </div>
+      <div class="cta-footer-copy">© 2025 Cloud Service Agency · Mohammedia, Maroc · Tous droits réservés</div>
+    </div>
+  </section>
+
+  <script src="js/hero.js"></script>
+  <script src="js/quartiers.js"></script>
+  <script src="js/carte3d.js"></script>
+  <script src="js/metro.js"></script>
+  <script src="js/programme.js"></script>
+  <script src="js/temoignages.js"></script>
+  <script src="js/pratique.js"></script>
+  <script src="js/cta.js"></script>
+  <script src="js/sounds.js"></script>
+  <script src="js/transitions.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/rain-interactive.js"></script>
+  <script src="js/night-mode.js"></script>
+  <script src="js/phonebox3d.js"></script>
+  <script src="js/easter-egg.js"></script>
+  <script src="js/plane-parallax.js"></script>
+</body>
+</html>
