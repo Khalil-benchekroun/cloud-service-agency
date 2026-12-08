@@ -1,0 +1,296 @@
+/* ============================================================
+   RESPONSIVE — pages destination (Londres / Dubai / Turquie)
+   Charge en dernier : surcharge les autres feuilles.
+   Rien ne change au-dessus de 1024px.
+   ============================================================ */
+
+/* ---------- TABLETTE : <= 1024px ---------- */
+@media (max-width: 1024px) {
+  #phonebox3d-wrapper,
+  #plane-parallax,
+  .hero-plane { display: none !important; }
+
+  .prog-panels,
+  .temo-carousel,
+  .pratique-stats,
+  .flight-map-section,
+  .meteo-banner { max-width: 100% !important; }
+}
+
+/* ---------- MOBILE : <= 768px ---------- */
+@media (max-width: 768px) {
+
+  /* ---------- Base ---------- */
+  html { font-size: 15px; }
+  html, body { overflow-x: hidden; max-width: 100%; }
+
+  /* Le curseur personnalise n'a aucun sens au doigt */
+  body, body * { cursor: auto !important; }
+  .custom-cursor, .global-dot, .global-nav { display: none !important; }
+
+  section { padding-left: 1.1rem !important; padding-right: 1.1rem !important; }
+
+  /* ---------- Boutons flottants ---------- */
+  .home-back-btn {
+    top: .55rem !important;
+    left: .55rem !important;
+    padding: .42rem .75rem !important;
+    font-size: .66rem !important;
+    max-width: 55vw;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #sound-toggle {
+    bottom: .75rem !important;
+    left: .75rem !important;
+    padding: .5rem .65rem !important;
+    gap: 0 !important;
+  }
+  #sound-toggle .sound-label,
+  #sound-toggle .sound-waves { display: none !important; }
+
+  #night-toggle {
+    top: .55rem !important;
+    right: .55rem !important;
+    transform: scale(.82);
+    transform-origin: top right;
+  }
+
+  .rain-hint { display: none !important; }
+
+  /* ---------- HERO ---------- */
+  .hero-nav {
+    padding: 3.6rem 1.1rem 0 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: .85rem !important;
+    text-align: center;
+  }
+  .nav-logo-img { height: 40px !important; width: auto !important; }
+  .uk-badge { font-size: .68rem !important; padding: .32rem .75rem !important; }
+
+  .hero-content {
+    max-width: 100% !important;
+    padding: 0 .4rem !important;
+  }
+
+  .hero-pretitle {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .4rem;
+    font-size: .58rem !important;
+    letter-spacing: .12em !important;
+  }
+  .hero-pretitle .line { display: none !important; }
+  .hero-pretitle .text {
+    white-space: normal !important;
+    max-width: 88vw;
+    line-height: 1.6;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 18vw, 5rem) !important;
+    line-height: 1 !important;
+    letter-spacing: -.01em !important;
+  }
+
+  .hero-subtitle {
+    font-size: .9rem !important;
+    max-width: 90vw !important;
+    padding: 0 .3rem;
+    line-height: 1.6 !important;
+  }
+  .hero-subtitle br { display: none; }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: .45rem !important;
+  }
+  .hero-badges .badge { font-size: .68rem !important; padding: .38rem .7rem !important; }
+
+  .hero-cta { padding: .8rem 1.4rem !important; font-size: .82rem !important; }
+
+  .phonebox, .bigben, .bus-london, .scroll-indicator { display: none !important; }
+
+  /* ---------- En-tetes de section ---------- */
+  .section-header { padding: 0 .2rem; }
+  .section-label { font-size: .6rem !important; letter-spacing: .18em !important; }
+  .section-header h2 { font-size: clamp(1.65rem, 7.5vw, 2.3rem) !important; line-height: 1.15 !important; }
+  .section-header p { font-size: .87rem !important; }
+
+  /* ---------- QUARTIERS ---------- */
+  .portes-container {
+    flex-direction: column !important;
+    min-height: 0 !important;
+    gap: .8rem !important;
+  }
+  .porte {
+    height: 180px !important;
+    width: 100% !important;
+    flex: 0 0 auto !important;
+  }
+  .portes-hint { font-size: .72rem !important; }
+
+  .portail-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 1.1rem !important;
+    inset: auto 0 0 0 !important;
+    transform: none !important;
+  }
+  .portail-title { font-size: 1.55rem !important; }
+  .portail-desc { max-width: 100% !important; font-size: .85rem !important; }
+  .portail-stats { flex-wrap: wrap !important; gap: .7rem !important; }
+  .portail-tags { flex-wrap: wrap !important; }
+  .portail-close, .portail-sound, .portail-360-btn { transform: scale(.88); }
+  .portail-nav-arrows .portail-arrow { transform: scale(.85); }
+
+  /* ---------- CARTE 3D ---------- */
+  .map-container { padding: 0 !important; }
+  .map-frame, .map-inner {
+    max-width: 100% !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .map-legend { flex-wrap: wrap !important; gap: .5rem !important; font-size: .68rem !important; }
+  .map-hint { font-size: .68rem !important; }
+  .map-tooltip { max-width: 70vw !important; font-size: .72rem !important; }
+
+  /* ---------- METRO ---------- */
+  .metro-cable { display: none !important; }
+  .metro-scene, .metro-frame { max-width: 100% !important; }
+  .metro-window { height: 190px !important; }
+  .metro-controls { flex-wrap: wrap !important; justify-content: center !important; gap: .5rem !important; }
+  .metro-ctrl, .metro-prev, .metro-next-btn, .metro-play, .metro-stop-btn { font-size: .72rem !important; padding: .5rem .8rem !important; }
+  .metro-top-bar, .metro-bottom-bar { font-size: .66rem !important; }
+  .metro-stations-track { gap: .6rem !important; }
+
+  /* ---------- PROGRAMME ---------- */
+  .prog-tabs {
+    justify-content: flex-start !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0 !important;
+    margin-bottom: 2rem !important;
+  }
+  .prog-tabs::-webkit-scrollbar { display: none; }
+  .prog-tab {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: .72rem !important;
+    padding: .7rem .8rem !important;
+  }
+  .prog-tab-icon { margin-right: .2rem; }
+
+  .timeline { max-width: 100% !important; }
+  .timeline-item { gap: .7rem !important; }
+  .timeline-card { padding: .9rem 1rem !important; }
+  .timeline-time { font-size: .7rem !important; }
+
+  .cours-card, .inclus-card, .heb-card { padding: 1.3rem !important; }
+  .duration-options { flex-wrap: wrap !important; justify-content: center !important; gap: .6rem !important; }
+  .duration-opt { flex: 1 1 42% !important; min-width: 0 !important; }
+  .certif-row { flex-direction: column !important; align-items: flex-start !important; gap: .5rem !important; }
+  .inclus-hall { flex-direction: column !important; }
+  .inclus-hall-img { width: 100% !important; height: 180px !important; }
+  .passport-scene { transform: scale(.75); transform-origin: top center; margin-bottom: -3rem; }
+  .meteo-banner { flex-direction: column !important; gap: .8rem !important; text-align: center; }
+  .meteo-vs { transform: rotate(90deg); }
+
+  /* ---------- TEMOIGNAGES ---------- */
+  .temo-carousel { padding: 0 !important; }
+  .postcard {
+    width: min(300px, 82vw) !important;
+    height: auto !important;
+    min-height: 380px !important;
+  }
+  .temo-nav { gap: .8rem !important; }
+  .temo-btn { transform: scale(.88); }
+  .temo-stats { flex-wrap: wrap !important; justify-content: center !important; gap: 1rem !important; }
+  .temo-stat { flex: 1 1 40% !important; }
+
+  /* ---------- PRATIQUE / FAQ ---------- */
+  .pratique-stats { gap: .8rem !important; }
+  .pratique-stat-num { font-size: 1.6rem !important; }
+  .pratique-stat-label { font-size: .68rem !important; }
+  .faq-title { font-size: 1.5rem !important; }
+  .faq-question { font-size: .88rem !important; padding: .9rem .8rem !important; gap: .5rem; }
+  .faq-answer { font-size: .84rem !important; }
+  .flight-map-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .flight-info-row { flex-wrap: wrap !important; gap: .8rem !important; }
+  .flight-info-item { flex: 1 1 42% !important; }
+  .flight-map-title { font-size: 1.4rem !important; }
+
+  /* ---------- CTA / FORMULAIRE ---------- */
+  .cta-form-section { max-width: 100% !important; padding: 1.2rem !important; }
+  .form-panel-title { font-size: 1.3rem !important; }
+  .form-panel-sub { font-size: .85rem !important; }
+  .form-group { width: 100% !important; }
+  .form-input, .form-select {
+    width: 100% !important;
+    font-size: 16px !important;   /* evite le zoom automatique sur iPhone */
+  }
+  .form-actions { flex-direction: column-reverse !important; gap: .6rem !important; }
+  .form-btn-next, .form-btn-back { width: 100% !important; justify-content: center !important; }
+  .form-progress { gap: .3rem !important; }
+  .form-step-line { min-width: 0 !important; }
+
+  .cta-footer { padding: 2.2rem 1.1rem !important; text-align: center; }
+  .cta-footer-links {
+    flex-direction: column !important;
+    gap: .7rem !important;
+    align-items: center !important;
+  }
+  .cta-footer-copy { font-size: .7rem !important; }
+
+  .success-title { font-size: 1.5rem !important; }
+  .success-desc { font-size: .88rem !important; }
+  .success-whatsapp { width: 100% !important; justify-content: center !important; }
+}
+
+/* ---------- PETIT MOBILE : <= 400px ---------- */
+@media (max-width: 400px) {
+  .hero-title { font-size: clamp(2.5rem, 16vw, 4rem) !important; }
+  .hero-badges .badge { font-size: .63rem !important; padding: .32rem .6rem !important; }
+  .home-back-btn { font-size: .6rem !important; max-width: 50vw; }
+  section { padding-left: .85rem !important; padding-right: .85rem !important; }
+  .postcard { width: min(280px, 86vw) !important; }
+}
+
+/* ---------- Appareils tactiles : neutralise les effets de survol ---------- */
+@media (hover: none) {
+  .porte:hover, .cours-card:hover, .inclus-card:hover, .heb-card:hover {
+    transform: none !important;
+  }
+}
+
+/* ============================================================
+   FILET DE SECURITE — si GSAP (CDN) ne se charge pas
+   Sans lui, le contenu du hero reste invisible (opacity:0).
+   La classe .no-gsap est posee par un script dans la page.
+   ============================================================ */
+.no-gsap .hero-pretitle,
+.no-gsap .hero-title .word,
+.no-gsap .hero-subtitle,
+.no-gsap .hero-badges,
+.no-gsap .hero-cta,
+.no-gsap .section-header,
+.no-gsap .porte,
+.no-gsap .cours-card,
+.no-gsap .inclus-card,
+.no-gsap .heb-card,
+.no-gsap .timeline-item,
+.no-gsap .pratique-stat,
+.no-gsap .faq-item,
+.no-gsap .postcard,
+.no-gsap .form-panel {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}

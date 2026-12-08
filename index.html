@@ -158,6 +158,99 @@
     .home-footer-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.8rem;transition:color .2s}
     .home-footer-links a:hover{color:#fff}
     .home-footer-copy{color:rgba(255,255,255,.3);font-size:.75rem}
+
+    /* ══════════════════════════════════════════════════
+       BURGER + RESPONSIVE
+       ══════════════════════════════════════════════════ */
+    .home-nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;background:transparent;border:0;z-index:1002}
+    .home-nav-burger span{display:block;height:2px;width:100%;background:var(--dark);border-radius:2px;transition:transform .3s,opacity .2s,background .3s}
+    .home-nav:not(.scrolled) .home-nav-burger span{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+    .home-nav-burger.open span,
+    .home-nav:not(.scrolled) .home-nav-burger.open span{background:var(--dark);box-shadow:none}
+    .home-nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .home-nav-burger.open span:nth-child(2){opacity:0}
+    .home-nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .home-nav-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:998;opacity:0;transition:opacity .3s}
+    .home-nav-backdrop.show{opacity:1}
+
+    @media (max-width:900px){
+      html{font-size:15px}
+      html,body{overflow-x:hidden;max-width:100%}
+      body *,body{cursor:auto!important}
+      .home-cursor,.home-cursor-ring{display:none!important}
+
+      /* ---- NAV ---- */
+      .home-nav{padding:.8rem 1.1rem}
+      .home-nav-logo{height:42px}
+      .home-nav-burger{display:flex}
+      .home-nav-backdrop{display:block;pointer-events:none}
+      .home-nav-backdrop.show{pointer-events:auto}
+      .home-nav-links{position:fixed;top:0;right:0;width:min(290px,82vw);height:100vh;height:100dvh;background:#fff;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;padding:5.5rem 1.6rem 2rem;box-shadow:-6px 0 30px rgba(0,0,0,.12);transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);z-index:1001;overflow-y:auto}
+      .home-nav-links.open{transform:translateX(0)}
+      .home-nav-link{width:100%;padding:1rem 0;font-size:.92rem;opacity:1;border-bottom:1px solid #f0f0f0}
+      .home-nav-cta{width:100%;text-align:center;margin-top:1.4rem;padding:.9rem 1rem;font-size:.85rem}
+
+      /* ---- HERO ---- */
+      .home-hero-content{bottom:auto;top:50%;transform:translateY(-50%);padding:0 1.2rem}
+      .home-hero-badge{font-size:.68rem;padding:.5rem 1rem;letter-spacing:.12em;margin-bottom:1.1rem}
+      .home-hero-title{font-size:clamp(3rem,17vw,5rem)}
+      .home-hero-sub{font-size:.95rem;max-width:100%;margin-bottom:1.6rem}
+      .home-hero-btns{display:flex;flex-wrap:wrap;gap:.6rem}
+      .hero-btn-primary,.hero-btn-secondary{padding:.8rem 1.3rem;font-size:.83rem;flex:1 1 auto;text-align:center}
+      .home-hero-stats{flex-wrap:wrap;justify-content:center;gap:.9rem 1.2rem;padding:1rem 1.1rem}
+      .hero-stat-num{font-size:1.4rem}
+      .hero-stat-label{font-size:.62rem}
+      .hero-stat-divider{display:none}
+      .home-scroll-ind{display:none}
+
+      /* ---- SECTIONS ---- */
+      .home-about{grid-template-columns:1fr;gap:2.2rem;padding:4rem 1.1rem}
+      .about-title{font-size:clamp(1.7rem,7.5vw,2.3rem)}
+      .about-visual{height:330px}
+      .about-img-main{height:260px;width:82%}
+      .about-img-secondary{height:150px;width:52%}
+      .about-badge-float{bottom:0;right:0;padding:.9rem 1.1rem}
+      .about-badge-num{font-size:1.6rem}
+      .about-badge-text{font-size:.66rem}
+
+      .home-numbers{padding:3.2rem 1.1rem}
+      .numbers-grid{grid-template-columns:repeat(2,1fr);gap:1.8rem 1rem}
+      .number-num{font-size:1.9rem}
+      .number-label{font-size:.68rem}
+      .number-icon{font-size:1.6rem}
+
+      .home-destinations{padding:4rem 1.1rem}
+      .destinations-grid{grid-template-columns:1fr;gap:1.1rem}
+      .dest-card-cta{opacity:1;transform:none}
+
+      .home-why{padding:4rem 1.1rem}
+      .why-grid{grid-template-columns:1fr;gap:1rem}
+      .why-card{padding:1.8rem 1.4rem}
+
+      .home-temo{padding:4rem 1.1rem}
+      .temo-home-grid{grid-template-columns:1fr;gap:1.1rem}
+      .temo-home-card{padding:1.5rem}
+
+      .home-cta-section{padding:4.5rem 1.1rem}
+      .home-cta-title{font-size:clamp(1.9rem,8.5vw,2.8rem)}
+      .home-cta-sub{font-size:.92rem}
+      .cta-btn-wa{display:inline-block;width:100%;max-width:320px;text-align:center;padding:.95rem 1.5rem}
+
+      .home-footer{padding:2.8rem 1.1rem}
+      .home-footer-links{gap:1rem;font-size:.78rem}
+    }
+
+    @media (max-width:400px){
+      .home-hero-title{font-size:clamp(2.5rem,15vw,4rem)}
+      .numbers-grid{gap:1.5rem .8rem}
+      .home-hero-btns{flex-direction:column}
+      .hero-btn-primary,.hero-btn-secondary{width:100%}
+    }
+
+    @media (hover:none){
+      .dest-card-cta{opacity:1;transform:none}
+      .why-card:hover,.temo-home-card:hover{transform:none}
+    }
   </style>
 </head>
 <body>
@@ -167,13 +260,17 @@
 
   <nav class="home-nav" id="home-nav">
     <img src="london/assets/images/logo cloud.png" alt="Cloud Service Agency" class="home-nav-logo" onerror="this.outerHTML='<span style=\'font-family:serif;font-weight:700;font-size:1.1rem\'>Cloud Service Agency</span>'" />
-    <div class="home-nav-links">
+    <button class="home-nav-burger" id="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="home-nav-links" id="nav-links">
       <a href="#destinations" class="home-nav-link">Destinations</a>
       <a href="#about" class="home-nav-link">À Propos</a>
       <a href="#why" class="home-nav-link">Pourquoi Nous</a>
       <a href="https://wa.me/212669621713" target="_blank" class="home-nav-cta">📞 Nous Contacter</a>
     </div>
   </nav>
+  <div class="home-nav-backdrop" id="nav-backdrop"></div>
 
   <section class="home-hero" id="hero">
     <div class="hero-slides" id="hero-slides">
@@ -404,6 +501,45 @@
   </footer>
 
   <script>
+  /* ── BARRE DE NAV AU SCROLL ──
+     Place ici, avant le reste : reste fonctionnel meme si GSAP ne se charge pas. */
+  (function(){
+    var nav=document.getElementById('home-nav');
+    if(!nav) return;
+    function sync(){ nav.classList.toggle('scrolled', window.scrollY>60); }
+    window.addEventListener('scroll',sync,{passive:true});
+    sync();
+  })();
+
+  /* ── MENU BURGER ── */
+  (function(){
+    var burger=document.getElementById('nav-burger'),
+        links=document.getElementById('nav-links'),
+        backdrop=document.getElementById('nav-backdrop');
+    if(!burger||!links) return;
+    function setMenu(open){
+      burger.classList.toggle('open',open);
+      links.classList.toggle('open',open);
+      if(backdrop) backdrop.classList.toggle('show',open);
+      burger.setAttribute('aria-expanded',open?'true':'false');
+      document.body.style.overflow=open?'hidden':'';
+    }
+    burger.addEventListener('click',function(e){
+      e.stopPropagation();
+      setMenu(!links.classList.contains('open'));
+    });
+    if(backdrop) backdrop.addEventListener('click',function(){setMenu(false);});
+    links.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){setMenu(false);});
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape') setMenu(false);
+    });
+    window.addEventListener('resize',function(){
+      if(window.innerWidth>900) setMenu(false);
+    });
+  })();
+
   gsap.registerPlugin(ScrollTrigger);
 
   // CURSOR

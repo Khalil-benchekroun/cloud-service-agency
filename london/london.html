@@ -27,6 +27,16 @@
   <link rel="stylesheet" href="css/phonebox3d.css" />
   <link rel="stylesheet" href="css/easter-egg.css" />
   <link rel="stylesheet" href="css/plane-parallax.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script>
+  /* Filet de securite : si GSAP n'est pas charge au bout de 2,5 s,
+     on revele le contenu pour que la page reste lisible. */
+  setTimeout(function(){
+    if (typeof window.gsap === 'undefined') {
+      document.documentElement.classList.add('no-gsap');
+    }
+  }, 2500);
+  </script>
 
   <script src="js/loader.js"></script>
 </head>
